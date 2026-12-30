@@ -18,13 +18,13 @@
 <style>
 :root{
   color-scheme: light;
-  --ink:#1B1F1C; --primary:#2E86C1; --primary-dark:#1B4F72; --primary-tint:#EAF2F8;
-  --gold:#B8862E; --gold-light:#F3E6C8; --paper:#EEF1EC; --surface:#FFFFFF;
-  --heading:#1B4F72;
-  --line:#D9DEDA; --line-strong:#B9C2BB; --muted:#5B6660;
-  --success:#2F7D4F; --info:#2B6E86; --danger:#A6342A; --plum:#6B4E8E; --neutral:#6B7268; --bronze:#8A5A2B;
+  --ink:#1B2430; --primary:#16325C; --primary-dark:#0F2444; --primary-tint:#EAF0FB;
+  --gold:#C79A2B; --gold-light:#F6EAD0; --paper:#EEF1F7; --surface:#FFFFFF;
+  --heading:#16325C;
+  --line:#E4E9F2; --line-strong:#CDD6E6; --muted:#6B7890;
+  --success:#1E8E5A; --info:#2F6FED; --danger:#D14343; --plum:#7A4FD0; --neutral:#64748B; --bronze:#9A6B2F;
   --uniform:#C9A272; --uniform-tint:#F6EEE1;
-  --radius:8px; --radius-sm:5px;
+  --radius:12px; --radius-sm:8px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
 }
 *{box-sizing:border-box}
@@ -492,6 +492,62 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 }
 #admin-canteen tr.grandTotal:not([style]) td{background:#2B86C0 !important;color:#fff !important;}
 #admin-canteen tr.grandTotal[style] td{color:#fff !important;}
+/* ===== AMPS Modern Theme polish (visual only — no logic/feature changes) ===== */
+body{ -webkit-font-smoothing:antialiased; }
+.header{ box-shadow:0 4px 18px rgba(15,36,68,.28); }
+.topBar{ background:linear-gradient(180deg,var(--primary),var(--primary-dark)); box-shadow:0 4px 14px rgba(15,36,68,.18); }
+.drawerHeader{ box-shadow:0 2px 10px rgba(15,36,68,.18); }
+.card{ border-radius:14px; box-shadow:0 4px 16px rgba(20,40,77,.06); }
+body.cardElevated .card{ box-shadow:0 8px 24px rgba(20,40,77,.12); }
+button, input, select, textarea{ border-radius:10px; }
+button:not(.tabBtn):not(.drawerGroupToggle){ font-weight:700; letter-spacing:.2px; box-shadow:0 2px 6px rgba(20,40,77,.10); transition:transform .1s ease, box-shadow .15s ease, filter .15s ease; }
+button:not(.tabBtn):not(.drawerGroupToggle):hover{ filter:brightness(1.07); box-shadow:0 5px 14px rgba(20,40,77,.17); }
+button:not(.tabBtn):not(.drawerGroupToggle):active{ transform:translateY(1px); }
+input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(47,111,237,.18); }
+.tabBtn{ border-radius:0 22px 22px 0; }
+.tabBtn.active{ background:linear-gradient(90deg,rgba(201,154,43,.22),rgba(201,154,43,.05)); }
+h1,h2,h3{ color:var(--heading); letter-spacing:.2px; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-thumb{ background:#c3cde0; border-radius:6px; }
+::-webkit-scrollbar-track{ background:transparent; }
+/* ----- Modern Dashboard (tab0) ----- */
+.dashHero{ background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; border-radius:16px; padding:20px 18px; margin:6px; box-shadow:0 8px 22px rgba(15,36,68,.25); }
+.dashHero h2{ margin:0; font-size:19px; font-weight:800; color:#fff; letter-spacing:.2px; border:none; padding:0; }
+.dashHero p{ margin:5px 0 0; font-size:12px; color:rgba(255,255,255,.82); }
+.statGrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:8px 6px; }
+.statTile{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:0 4px 14px rgba(20,40,77,.06); }
+.statTile .ic{ width:38px; height:38px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:9px; }
+.statTile .big{ font-size:24px; font-weight:800; color:var(--heading); line-height:1.1; }
+.statTile .lab{ font-size:11px; color:var(--muted); font-weight:600; margin-top:2px; }
+.qaGrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:8px 6px; }
+.qaBtn{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 6px; text-align:center; cursor:pointer; box-shadow:0 3px 10px rgba(20,40,77,.05); transition:transform .1s ease; }
+.qaBtn:active{ transform:scale(.96); }
+.qaBtn .ic{ width:40px; height:40px; border-radius:12px; margin:0 auto 7px; display:flex; align-items:center; justify-content:center; font-size:19px; }
+.qaBtn .t{ font-size:11px; font-weight:700; color:var(--ink); }
+.dashPanel{ background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; margin:8px 6px; box-shadow:0 4px 14px rgba(20,40,77,.06); }
+.dashPanel h4{ margin:0 0 10px; font-size:14px; color:var(--heading); font-weight:800; }
+.i-b{ background:#e9effa; color:var(--info); } .i-g{ background:#e6f6ee; color:var(--success); } .i-gd{ background:#fbf3dc; color:var(--gold); } .i-r{ background:#fbeceb; color:var(--danger); } .i-p{ background:#f1e9fb; color:var(--plum); }
+@media(min-width:720px){ .statGrid{ grid-template-columns:repeat(4,1fr); } .qaGrid{ grid-template-columns:repeat(6,1fr); } }
+/* ----- Attention pulse (AMPS Academy icon + parent Kids Learning card) ----- */
+@keyframes ampsAttn{
+  0%   { box-shadow:0 0 0 0 rgba(201,154,43,.95), 0 0 10px 1px rgba(201,154,43,.7); }   /* gold */
+  20%  { box-shadow:0 0 0 11px rgba(201,154,43,0), 0 0 10px 1px rgba(201,154,43,.0); }
+  25%  { box-shadow:0 0 0 0 rgba(209,67,67,.95), 0 0 10px 1px rgba(209,67,67,.7); }     /* red */
+  45%  { box-shadow:0 0 0 11px rgba(209,67,67,0), 0 0 10px 1px rgba(209,67,67,.0); }
+  50%  { box-shadow:0 0 0 0 rgba(30,142,90,.95), 0 0 10px 1px rgba(30,142,90,.7); }     /* green */
+  70%  { box-shadow:0 0 0 11px rgba(30,142,90,0), 0 0 10px 1px rgba(30,142,90,.0); }
+  75%  { box-shadow:0 0 0 0 rgba(47,111,237,.95), 0 0 10px 1px rgba(47,111,237,.7); }   /* blue */
+  95%  { box-shadow:0 0 0 11px rgba(47,111,237,0), 0 0 10px 1px rgba(47,111,237,.0); }
+  100% { box-shadow:0 0 0 0 rgba(201,154,43,.95), 0 0 10px 1px rgba(201,154,43,.7); }
+}
+.ampsBlink{ animation:ampsAttn 2.6s linear infinite; border-radius:12px; }
+@keyframes ampsBounce{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.16); } }
+#learningHubBtn.ampsBlink{ animation:ampsAttn 2.6s linear infinite, ampsBounce 1.3s ease-in-out infinite; transform-origin:center; }
+/* ----- Whole-app visual polish (screen only; print layouts unaffected) ----- */
+.card > h3:first-child{ color:var(--heading); font-weight:800; letter-spacing:.2px; padding-bottom:8px; border-bottom:2px solid var(--line); margin-bottom:11px; position:relative; }
+.card > h3:first-child::after{ content:""; position:absolute; left:0; bottom:-2px; width:46px; height:2px; background:var(--gold); border-radius:2px; }
+.green,.blue,.red,.purple,.gray,.orange,.brown{ background-image:linear-gradient(180deg, rgba(255,255,255,.14), rgba(0,0,0,.08)); }
+.reportBox{ border-radius:12px; }
 </style>
 </head>
 
@@ -511,14 +567,10 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <div class="topBarIconsRow">
     <span id="netStatusBadge" style="font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:10px; white-space:nowrap; margin-right:auto;"></span>
     <span id="pendingSyncBadge" onclick="showPendingSyncOverlay()" style="display:none; background:#8A5A2B; color:#fff; font-size:9.5px; font-weight:700; padding:3px 7px; border-radius:10px; cursor:pointer;"></span>
-    <button type="button" class="darkModeBtn" id="seekhoBtn" onclick="openSeekho()" aria-label="AMPS Kids Learning" title="AMPS Kids Learning">🎒</button>
-    <button type="button" class="darkModeBtn" id="grammarBtn" onclick="openGrammar()" aria-label="AMPS Grammar Learning" title="AMPS Grammar Learning">📖</button>
-    <button type="button" class="darkModeBtn" id="dictionaryBtn" onclick="openDictionary()" aria-label="AMPS Dictionary" title="AMPS Dictionary">📙</button>
+    <button type="button" class="darkModeBtn ampsBlink" id="learningHubBtn" onclick="openLearningHub()" aria-label="AMPS Academy" title="AMPS Academy">🎓</button>
     <button type="button" class="darkModeBtn" id="mediaLinkBtn" onclick="openMediaLink()" aria-label="Media Link" title="Media Link">📱</button>
     <button type="button" class="darkModeBtn" id="refreshBtn" onclick="refreshCurrentTab()" aria-label="Refresh data">🔄</button>
-    <button type="button" class="darkModeBtn" id="themeColorBtn" onclick="openThemeModal()" aria-label="Change interface color">🎨</button>
-    <button type="button" class="darkModeBtn" id="displayAdjustBtn" onclick="openDisplayAdjustModal()" aria-label="Brightness and contrast">🔆</button>
-    <button type="button" class="darkModeBtn" id="darkModeBtn" onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+    <button type="button" class="darkModeBtn" id="displayMenuBtn" onclick="openDisplayMenu()" aria-label="Display settings" title="Display settings">🎨</button>
   </div>
   <div class="topBarNavRow">
     <button type="button" class="hamburgerBtn" onclick="openDrawer()" aria-label="Menu">☰</button>
@@ -550,6 +602,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <button type="button" class="drawerGroupLabel drawerGroupToggle" onclick="toggleDrawerGroup('drawerGrp2')">📝 Academics <span class="drawerGroupArrow" id="drawerGrp2Arrow">▾</span></button>
   <div class="drawerGroup" id="drawerGrp2">
     <button id="tabBtn9" class="tabBtn" onclick="showTab(9)">📝 Student Result</button>
+    <button class="tabBtn" onclick="openPerformaFormat()">🖨️ Result Performa Format</button>
     <button id="tabBtn12" class="tabBtn" onclick="showTab(12)">📅 Date Sheet</button>
     <button id="tabBtn13" class="tabBtn" onclick="showTab(13)">🗓️ Time Table</button>
   </div>
@@ -575,6 +628,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <div class="drawerGroup" id="drawerGrp3">
     <button id="tabBtn2" class="tabBtn" onclick="showTab(2); showFeeMode('entry');">💰 Fee</button>
     <button class="tabBtn" onclick="showTab(2); showFeeMode('register');">📒 Fee Register</button>
+    <button id="tabBtn30" class="tabBtn" onclick="showTab(30)">🔔 Absent &amp; Fee Reminders</button>
   </div>
   <button type="button" class="drawerGroupLabel drawerGroupToggle" onclick="toggleDrawerGroup('drawerGrpAdmin')">🏛️ Administration <span class="drawerGroupArrow" id="drawerGrpAdminArrow">▾</span></button>
   <div class="drawerGroup" id="drawerGrpAdmin">
@@ -600,9 +654,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
   <button type="button" class="drawerGroupLabel drawerGroupToggle" onclick="toggleDrawerGroup('drawerGrp4')">⚙️ More <span class="drawerGroupArrow" id="drawerGrp4Arrow">▾</span></button>
   <div class="drawerGroup" id="drawerGrp4">
-    <button class="tabBtn" onclick="closeDrawer(); openSeekho();">🎒 AMPS Kids Learning</button>
-    <button class="tabBtn" onclick="closeDrawer(); openGrammar();">📖 AMPS Grammar Learning</button>
-    <button class="tabBtn" onclick="closeDrawer(); openDictionary();">📙 AMPS Dictionary</button>
+    <button class="tabBtn" onclick="closeDrawer(); openLearningHub();">🎓 AMPS Academy</button>
     <button id="tabBtn15" class="tabBtn" onclick="showTab(15)">🎯 Teacher Quiz</button>
     <button id="tabBtn16" class="tabBtn" onclick="showTab(16)">💡 Share Ideas</button>
     <button id="tabBtn5" class="tabBtn" onclick="showTab(5)">💾 Backup</button>
@@ -614,19 +666,38 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <!-- Tab 1: Enrollment -->
 <!-- Tab 0: Dashboard -->
 <div id="tab0" class="tab active">
-  <div class="card" style="text-align:center; padding:26px 16px; background:linear-gradient(135deg, var(--primary-dark), var(--primary)); border:none;">
-    <h3 style="border:none; padding:0; margin:0; text-align:center; font-size:22px; font-weight:800; color:#fff; letter-spacing:0.3px;">🏠 Welcome to AL-MUHIB PUBLIC SCHOOL</h3>
-    <p style="margin:6px 0 0 0; color:rgba(255,255,255,0.85); font-size:12.5px;" id="dashDateLine">School management overview</p>
+  <div class="dashHero">
+    <h2 id="dashHello">🏠 Welcome to AL-MUHIB PUBLIC SCHOOL</h2>
+    <p id="dashDateLine">School management overview</p>
   </div>
-  <div class="dashGrid" id="dashStats">
-    <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Staff Members</div></div>
-    <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">App Users</div></div>
-    <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Total Students</div></div>
-    <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Recycle Bin</div></div>
+  <div class="statGrid" id="dashStats">
+    <div class="statTile"><div class="ic i-b">🎓</div><div class="big">–</div><div class="lab">Total Students</div></div>
+    <div class="statTile"><div class="ic i-g">👨‍🏫</div><div class="big">–</div><div class="lab">Staff Members</div></div>
+    <div class="statTile"><div class="ic i-gd">👥</div><div class="big">–</div><div class="lab">App Users</div></div>
+    <div class="statTile"><div class="ic i-r">🗑️</div><div class="big">–</div><div class="lab">Recycle Bin</div></div>
   </div>
-  <p class="msg" style="text-align:center; margin:10px 0;">Welcome to AMPS page.</p>
-  <p style="text-align:center; font-size:17px; font-weight:800; color:var(--primary-dark,#1a4b8c); letter-spacing:0.3px; margin:10px 0 2px;">AMPS — THE NAME OF QUALITY &amp; TRUST</p>
-  <p style="text-align:center; font-size:9px; color:#999; margin:2px 0 2px;">Developed by Zeeshan Zeb <span id="ampsVersionTag"></span></p>
+  <div class="qaGrid">
+    <div class="qaBtn" onclick="showTab(1)"><div class="ic i-g">➕</div><div class="t">New Admission</div></div>
+    <div class="qaBtn" onclick="showTab(2)"><div class="ic i-gd">💰</div><div class="t">Fee</div></div>
+    <div class="qaBtn" onclick="showTab(18)"><div class="ic i-b">📅</div><div class="t">Attendance</div></div>
+    <div class="qaBtn" onclick="showTab(14)"><div class="ic i-g">📔</div><div class="t">Daily Diary</div></div>
+    <div class="qaBtn" onclick="showTab(9)"><div class="ic i-p">📝</div><div class="t">Results / DMC</div></div>
+    <div class="qaBtn" onclick="showTab(3)"><div class="ic i-b">📋</div><div class="t">Class Wise</div></div>
+  </div>
+  <div class="dashPanel">
+    <h4>📊 Students by Class</h4>
+    <div id="dashClassChart0"><p class="msg">Loading…</p></div>
+  </div>
+  <div class="dashPanel">
+    <h4>💰 Pending Fee (previous months)</h4>
+    <div id="dashFeeMini"><p class="msg">Loading…</p></div>
+  </div>
+  <div class="dashPanel">
+    <h4>💰 Fee Collection</h4>
+    <div id="dashFeeChart"><p class="msg">Loading…</p></div>
+  </div>
+  <p style="text-align:center; font-size:16px; font-weight:800; color:var(--heading); letter-spacing:0.3px; margin:12px 0 2px;">AMPS — THE NAME OF QUALITY &amp; TRUST</p>
+  <p style="text-align:center; font-size:9px; color:#999; margin:2px 0 8px;">Developed by Zeeshan Zeb <span id="ampsVersionTag"></span></p>
 </div>
 <div id="tab1" class="tab">
 <div class="card">
@@ -660,11 +731,18 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
       <div class="col"><label>12. Previous School Name</label><input type="text" id="stuPrevSchool" placeholder="Enter previous school name if any"></div>
     </div>
 
+    <p class="msg" style="text-align:left; font-size:10.5px; margin:2px 0 4px;">Tick 🟢 WhatsApp next to whichever number has WhatsApp (jis number par WhatsApp ho, usi ke agay tick lagayein).</p>
     <div class="row">
-      <div class="col"><label>13. Contact #1 *</label><input type="text" id="stuContact" inputmode="numeric" maxlength="12" oninput="formatPhoneInput(this)" placeholder="03XX-XXXXXXX"></div>
-      <div class="col"><label>14. Contact #2</label><input type="text" id="stuContact2" inputmode="numeric" maxlength="12" oninput="formatPhoneInput(this)" placeholder="03XX-XXXXXXX"></div>
-      <div class="col"><label>🌍 Foreign / WhatsApp No. <span style="font-weight:400; font-size:10px; color:#888;">(+country code, e.g. +44…, +966…)</span></label><input type="text" id="stuContactForeign" inputmode="tel" maxlength="20" oninput="formatPhoneInput(this)" placeholder="+44 7911 123456"></div>
-      <div class="col"><label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="stuHasWa" style="width:auto; margin:0;"> 🟢 WhatsApp available <span style="font-weight:400; font-size:10px; color:#888;">(tick = is parent ke paas WhatsApp hai)</span></label></div>
+      <div class="col" style="flex:2;"><label>13. Contact #1 *</label><input type="text" id="stuContact" inputmode="numeric" maxlength="12" oninput="formatPhoneInput(this)" placeholder="03XX-XXXXXXX"></div>
+      <div class="col" style="flex:1.1; min-width:118px; display:flex; align-items:flex-end;"><label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0 0 4px; font-size:12px;"><input type="checkbox" id="stuWa1" style="width:auto; margin:0;"> 🟢 WhatsApp</label></div>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:2;"><label>14. Contact #2</label><input type="text" id="stuContact2" inputmode="numeric" maxlength="12" oninput="formatPhoneInput(this)" placeholder="03XX-XXXXXXX"></div>
+      <div class="col" style="flex:1.1; min-width:118px; display:flex; align-items:flex-end;"><label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0 0 4px; font-size:12px;"><input type="checkbox" id="stuWa2" style="width:auto; margin:0;"> 🟢 WhatsApp</label></div>
+    </div>
+    <div class="row">
+      <div class="col" style="flex:2;"><label>🌍 Foreign / WhatsApp No. <span style="font-weight:400; font-size:10px; color:#888;">(+country code, e.g. +44…, +966…)</span></label><input type="text" id="stuContactForeign" inputmode="tel" maxlength="20" oninput="formatPhoneInput(this)" placeholder="+44 7911 123456"></div>
+      <div class="col" style="flex:1.1; min-width:118px; display:flex; align-items:flex-end;"><label style="display:flex; align-items:center; gap:5px; cursor:pointer; margin:0 0 4px; font-size:12px;"><input type="checkbox" id="stuWaF" style="width:auto; margin:0;"> 🟢 WhatsApp</label></div>
     </div>
 
     <div class="row"><div class="col"><label>15. Monthly Fee PKR</label><input type="text" id="stuFee" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')"></div><div class="col"><label>16. Promotion Fee PKR</label><input type="text" id="stuPromoFee" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9.]/g,'')"></div></div>
@@ -687,8 +765,8 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <div id="siblingBox"></div>
 <button type="button" class="blue" onclick="addSiblingBlock()">➕ Add Sibling</button>
 <hr><h3>Documents</h3>
-<div class="row"><div class="col"><div class="docBox"><label>CNIC</label><div class="docBtns"><button class="blue" onclick="pickFile('cnic','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('cnic')" title="Jin siblings mein CNIC nahi, unmein add karein">👨‍👧 Siblings</button></div><div id="prevCNIC"></div></div></div><div class="col"><div class="docBox"><label>Certificate</label><div class="docBtns"><button class="blue" onclick="pickFile('cert','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('cert')" title="Jin siblings mein ye nahi, unmein add karein">👨‍👧 Siblings</button></div><div id="prevCERT"></div></div></div></div>
-<div class="row"><div class="col"><div class="docBox"><label>B.C / Vaccine</label><div class="docBtns"><button class="blue" onclick="pickFile('bc','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('bc')" title="B-Form par sab bachon ke naam hote hain — jin siblings mein nahi unmein add karein">👨‍👧 Siblings</button></div><div id="prevBC"></div></div></div><div class="col"><div class="docBox"><label>SLC</label><div class="docBtns"><button class="blue" onclick="pickFile('slc','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('slc')" title="Jin siblings mein ye nahi, unmein add karein">👨‍👧 Siblings</button></div><div id="prevSLC"></div></div></div></div>
+<div class="row"><div class="col"><div class="docBox"><label>CNIC</label><div class="docBtns"><button class="blue" onclick="pickFile('cnic','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('cnic')" title="Add to siblings who don't have a CNIC">👨‍👧 Siblings</button></div><div id="prevCNIC"></div></div></div><div class="col"><div class="docBox"><label>Certificate</label><div class="docBtns"><button class="blue" onclick="pickFile('cert','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('cert')" title="Add to siblings who don't have this">👨‍👧 Siblings</button></div><div id="prevCERT"></div></div></div></div>
+<div class="row"><div class="col"><div class="docBox"><label>B.C / Vaccine</label><div class="docBtns"><button class="blue" onclick="pickFile('bc','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('bc')" title="A B-Form lists all the children — add to siblings who don't have it">👨‍👧 Siblings</button></div><div id="prevBC"></div></div></div><div class="col"><div class="docBox"><label>SLC</label><div class="docBtns"><button class="blue" onclick="pickFile('slc','gallery')">📷 Add Picture</button><button type="button" class="gray" onclick="copyDocToSiblings('slc')" title="Add to siblings who don't have this">👨‍👧 Siblings</button></div><div id="prevSLC"></div></div></div></div>
 <hr>
 <div class="row"><div class="col"><label style="display:flex; align-items:center; gap:6px; font-weight:600;"><input type="checkbox" id="stuAlreadyWithdrawn" onchange="toggleAlreadyWithdrawnBox()" style="width:auto;"> Already Left / Withdrawn (for old records)</label></div></div>
 <div id="stuAlreadyWithdrawnBox" style="display:none;">
@@ -752,7 +830,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <div id="tab2" class="tab">
 <div id="feeMode-entry">
 <div class="card"><h3>Fee Record</h3>
-<label>1. Class Select karo</label>
+<label>1. Select Class</label>
 <select id="feeClassSelect" onchange="loadClassFeeList()"><option value="">-- Class Select --</option><option value="__ALL__">🌐 All Classes</option><option>Reception</option><option>Reception-1</option><option>Reception-2</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
 <label>2. Month Select</label><input type="month" id="feeMonth" onchange="loadClassFeeList()">
 <div class="row" style="margin-top:4px;">
@@ -760,8 +838,17 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <div class="col"><button class="blue" onclick="smsToAllClasses()">📱 SMS to All Classes</button></div>
 </div>
 </div>
+<div class="card" style="border-left:4px solid var(--info,#2F6FED);">
+  <h3>📱 Fee Reminder Auto-SMS</h3>
+  <label style="display:block; margin:4px 0; font-size:12.5px;"><input type="checkbox" id="feeSmsAutoEnabled" checked onchange="saveFeeSmsSetting()"> <b>Auto-SMS ON</b> — when a student's fee is unpaid past the set day, opening the Fee section asks you to send parents an SMS Bridge reminder (after confirm).</label>
+  <label style="font-size:12px;">Day of month — remind if fee unpaid by this day:</label>
+  <input type="number" id="feeSmsDay" min="1" max="28" value="10" style="width:80px;" oninput="saveFeeSmsSetting()">
+  <label style="margin-top:6px; font-size:12px;">Message (placeholders: {name} {class} {amount} {month} {school})</label>
+  <textarea id="feeSmsTpl" rows="3" style="width:100%;" oninput="saveFeeSmsSetting()"></textarea>
+  <div style="font-size:11px; color:#6b7280; margin-top:3px;">You are asked each day when the Fee section opens (OK sends, Cancel skips). Not sent twice in one day. Withdrawn &amp; free-tuition students are excluded.</div>
+</div>
 <div class="card"><h3>Class Student List</h3>
-<table id="feeClassTable"><thead><tr><th>Name</th><th>Status</th><th>Monthly</th><th>Prev Due</th><th>Arrears</th><th>Total Due</th><th>Action</th><th>SMS</th></tr></thead><tbody><tr><td colspan="8">Pehle Class select karo</td></tr></tbody></table>
+<table id="feeClassTable"><thead><tr><th>Name</th><th>Status</th><th>Monthly</th><th>Prev Due</th><th>Arrears</th><th>Total Due</th><th>Action</th><th>SMS</th></tr></thead><tbody><tr><td colspan="8">Select a Class first</td></tr></tbody></table>
 </div>
 <select id="feeStudent" style="display:none"></select>
 
@@ -848,7 +935,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="feeMode-register" style="display:none;">
 <div class="card"><h3>📒 Fee Register</h3>
-<label>1. Class Select karo</label>
+<label>1. Select Class</label>
 <select id="regClassSelect" onchange="loadFeeRegister()"><option value="">-- Class Select --</option><option>Reception</option><option>Reception-1</option><option>Reception-2</option><option>1st</option><option>2nd</option><option>3rd</option><option>4th</option><option>5th</option><option>6th</option><option>7th</option><option>8th</option><option>9th</option><option>10th</option></select>
 <label>2. Session (Year) Select</label>
 <select id="regSessionYear" onchange="loadFeeRegister()"></select>
@@ -858,8 +945,34 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 </div>
 </div>
 <div class="card" style="overflow-x:auto;">
-<div id="feeRegisterArea"><p class="msg">👆 Class aur Session select karo</p></div>
+<div id="feeRegisterArea"><p class="msg">👆 Select Class and Session</p></div>
 </div>
+</div>
+</div>
+
+<!-- Tab 30: Absent & Fee Reminders (consolidated reminder centre) -->
+<div id="tab30" class="tab">
+<div class="card">
+  <h3>🔔 Absent &amp; Fee Reminders</h3>
+  <p class="msg" style="margin-top:0;">Send an <b>auto SMS (Bridge)</b> to absent &amp; fee-late students from here. The reminder also appears on the Parent Portal automatically. For families with WhatsApp (🟢), tap <b>📲 one by one</b> below to send from your own WhatsApp.</p>
+</div>
+<div class="card">
+  <h3>💰 Fee Late Students</h3>
+  <div class="row">
+    <div class="col"><button class="gray" onclick="buildFeeLateReminders()">🔄 Refresh list</button></div>
+    <div class="col"><button class="blue" onclick="sendFeeLateSmsAll()">📱 SMS all (Bridge)</button></div>
+  </div>
+  <div id="feeLateReminderList" style="margin-top:8px;"><p class="msg">👆 Tap “Refresh list”.</p></div>
+</div>
+<div class="card">
+  <h3>📋 Absent Students</h3>
+  <label>Date</label>
+  <input type="date" id="absentReminderDate" onchange="buildAbsentReminders()">
+  <div class="row" style="margin-top:4px;">
+    <div class="col"><button class="gray" onclick="buildAbsentReminders()">🔄 List refresh</button></div>
+    <div class="col"><button class="blue" onclick="sendAbsentSmsAll()">📱 Sab ko SMS (Bridge)</button></div>
+  </div>
+  <div id="absentReminderList" style="margin-top:8px;"><p class="msg">👆 Choose a date / tap “Refresh list”.</p></div>
 </div>
 </div>
 
@@ -950,9 +1063,9 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <label>6. Result Percentage</label><input type="text" id="wResultPercent" placeholder="e.g. 78%">
 <label>7. Reason for Leaving</label><input type="text" id="wReasonLeaving" placeholder="Admin types the reason here">
 <label>8. Dues Have Been Paid Upto</label><input type="text" id="wDuesUpto" placeholder="Auto-filled from Fee Record, edit if needed">
-<label>9. Name of Student (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit karo)</span></label>
+<label>9. Name of Student (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit)</span></label>
 <div class="row"><div class="col"><input type="text" id="wNameUrdu" dir="rtl" style="text-align:right; font-size:15px;" placeholder="طالب علم کا نام"></div><div class="col" style="flex:0 0 auto;"><button type="button" class="gray" onclick="retransliterateWithdrawUrdu('name')">🔤</button></div></div>
-<label>10. Father Name (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit karo)</span></label>
+<label>10. Father Name (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit)</span></label>
 <div class="row"><div class="col"><input type="text" id="wFatherUrdu" dir="rtl" style="text-align:right; font-size:15px;" placeholder="والد کا نام"></div><div class="col" style="flex:0 0 auto;"><button type="button" class="gray" onclick="retransliterateWithdrawUrdu('father')">🔤</button></div></div>
 <label>11. Revised SLC Issued (Y/N)</label><select id="wRevisedSlc"><option value="">Select</option><option>Yes</option><option>No</option></select>
 <label>12. Revised SLC Issued Date</label><input type="date" id="wRevisedSlcDate">
@@ -979,10 +1092,10 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <div id="bcForm" style="display:none">
 <hr><h3>Certificate Details (edit if needed)</h3>
 <label>Name of Student (English)</label><input type="text" id="bcNameEn">
-<label>Name of Student (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit karo)</span></label>
+<label>Name of Student (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit)</span></label>
 <div class="row"><div class="col"><input type="text" id="bcNameUr" dir="rtl" style="text-align:right; font-size:15px;" placeholder="طالب علم کا نام"></div><div class="col" style="flex:0 0 auto;"><button type="button" class="gray" onclick="document.getElementById('bcNameUr').value=transliterateToUrdu(document.getElementById('bcNameEn').value)">🔤</button></div></div>
 <label>Son/Daughter of — Father Name (English)</label><input type="text" id="bcFatherEn">
-<label>Father Name (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit karo)</span></label>
+<label>Father Name (Urdu) <span style="font-weight:400; font-size:11px; color:#888;">(auto, check/edit)</span></label>
 <div class="row"><div class="col"><input type="text" id="bcFatherUr" dir="rtl" style="text-align:right; font-size:15px;" placeholder="والد کا نام"></div><div class="col" style="flex:0 0 auto;"><button type="button" class="gray" onclick="document.getElementById('bcFatherUr').value=transliterateToUrdu(document.getElementById('bcFatherEn').value)">🔤</button></div></div>
 <label>Studying in Class</label><input type="text" id="bcStudyClass">
 <label>Date of Birth (as per record)</label><input type="text" id="bcDOB">
@@ -1120,7 +1233,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <!-- Tab 27: Invitation Letter -->
 <div id="tab27" class="tab">
 <div class="card"><h3>💌 Invitation Letter</h3>
-<p class="msg" style="margin-top:0;">Ye student select kiye baghair bhi print ho sakta hai, ya poori class k liye (har student k parents k naam alag copy, ek hi print mein) bhi ban sakta hai.</p>
+<p class="msg" style="margin-top:0;">This can be printed without selecting a student, or for the whole class (a separate copy addressed to each student's parents, all in one print).</p>
 <div class="row">
   <div class="col"><label>Class (optional)</label><select id="ivClassSelect" onchange="onIVClassChange()"><option value="">-- Select Class --</option></select></div>
   <div class="col"><label>Student (optional)</label><select id="ivStudentSelect"><option value="">-- Select Student --</option></select></div>
@@ -1139,7 +1252,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="tab28" class="tab">
 <div class="card"><h3>🏆 Staff / Guest Award / Annual Certificate</h3>
-<p class="msg" style="margin-top:0;">Har session Admin Principal, Vice Principal, Co-ordinator, kisi Teacher ko — ya function mein aaye kisi Guest ko bhi — award/appreciation certificate de sakta hai.</p>
+<p class="msg" style="margin-top:0;">Each session the Admin can give an award/appreciation certificate to the Principal, Vice Principal, Co-ordinator, any Teacher — or even a Guest who attended a function.</p>
 <div class="row">
   <div class="col">
     <label>Recipient Type</label>
@@ -1189,7 +1302,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="tab29" class="tab">
 <div class="card"><h3>🖼️ Photo Print Transfer</h3>
-<p class="msg" style="margin-top:0;">Mobile par koi picture ya screenshot save karein — Computer par AMPS khol kar isi tab se seedha print kar lein (jab printer mein WiFi na ho).</p>
+<p class="msg" style="margin-top:0;">Save a picture or screenshot on mobile — on a computer, open AMPS and print straight from this tab (when the printer has no WiFi).</p>
 <div class="row">
   <div class="col"><button class="blue" onclick="pickPrintQueuePicture('camera')">📷 Take Picture</button></div>
   <div class="col"><button class="green" onclick="pickPrintQueuePicture('gallery')">🖼️ Pick from Gallery / Screenshot</button></div>
@@ -1211,11 +1324,11 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <div id="tab6" class="tab">
 <div class="card" id="adminOverviewCard">
 <h3>🏛️ Administration Overview</h3>
-<div class="dashGrid" id="adminOverviewStats" style="margin:6px 0 0 0;">
-  <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Staff Members</div></div>
-  <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">App Users</div></div>
-  <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Total Students</div></div>
-  <div class="dashCard"><div class="dashNum">–</div><div class="dashLabel">Recycle Bin</div></div>
+<div class="statGrid" id="adminOverviewStats" style="margin:6px 0 0 0;">
+  <div class="statTile"><div class="ic i-g">👨‍🏫</div><div class="big">–</div><div class="lab">Staff Members</div></div>
+  <div class="statTile"><div class="ic i-gd">👥</div><div class="big">–</div><div class="lab">App Users</div></div>
+  <div class="statTile"><div class="ic i-b">🎓</div><div class="big">–</div><div class="lab">Total Students</div></div>
+  <div class="statTile"><div class="ic i-r">🗑️</div><div class="big">–</div><div class="lab">Recycle Bin</div></div>
 </div>
 </div>
 
@@ -1308,7 +1421,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   </div>
   <hr>
   <label>New Username</label><input type="text" id="adminNewUsername" autocomplete="off">
-  <label>New Password (kam az kam 6 characters)</label>
+  <label>New Password (at least 6 characters)</label>
   <div style="display:flex; gap:4px; align-items:center;">
     <input type="password" id="adminNewPassword" style="margin:3px 0;" autocomplete="off">
     <button type="button" class="gray" style="width:auto; padding:5px 8px; margin:3px 0;" onclick="togglePwd('adminNewPassword', this)">👁️ Show</button>
@@ -1354,7 +1467,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
     <span>Block Teacher/Staff and Parent login with this message</span>
   </label>
   <label>Message</label>
-  <textarea id="updateNotifyMessage" rows="3" oninput="saveUpdateNotify()" placeholder="e.g. App update ho gayi hai. School se rabta karein ya WhatsApp par new app mangwa lein."></textarea>
+  <textarea id="updateNotifyMessage" rows="3" oninput="saveUpdateNotify()" placeholder="e.g. The app has been updated. Please contact the school or get the new app on WhatsApp."></textarea>
   <p class="msg" style="margin-top:8px; font-weight:700;">Preview:</p>
   <div id="updateNotifyPreview"></div>
 </div>
@@ -1549,7 +1662,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="admin-expense" class="adminPage card" style="display:none">
 <h3>💸 Monthly Expense</h3>
-<p class="msg" style="margin-top:0;">Category select karo (ya "Manage Categories" se nayi bana lo), Date/Amount/Description likho aur "Add Entry" dabao.</p>
+<p class="msg" style="margin-top:0;">Select a category (or create a new one from "Manage Categories"), enter Date/Amount/Description and press "Add Entry".</p>
 <div class="row">
   <div class="col"><label>Category</label><select id="aExpCategorySelect"></select></div>
   <div class="col" style="flex:0 0 auto; align-self:flex-end;"><button type="button" class="gray smallBtn" onclick="aManageExpCategories()">⚙️ Manage Categories</button></div>
@@ -1557,7 +1670,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 <div id="aExpCatPanel" style="display:none; margin:6px 0; padding:8px; border:1px solid var(--line); border-radius:8px;">
   <div id="aExpCatList"></div>
   <div class="row" style="margin-top:6px;">
-    <div class="col"><input type="text" id="aExpNewCatInput" placeholder="Nayi category ka naam"></div>
+    <div class="col"><input type="text" id="aExpNewCatInput" placeholder="New category name"></div>
     <div class="col" style="flex:0 0 auto;"><button type="button" class="green smallBtn" onclick="aAddExpCategory()">➕ Add</button></div>
   </div>
 </div>
@@ -1576,7 +1689,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="admin-ledger" class="adminPage card" style="display:none">
 <h3>📒 General Ledger — Category-wise Yearly Total</h3>
-<p class="msg" style="margin-top:0;">Saal select karo — har category (Rent, Electricity, Stationary waghera) ka us saal ka total yahan dikhay ga. Kisi category pe "View" dabao to uski date-wise saari entries dikh jayengi.</p>
+<p class="msg" style="margin-top:0;">Select a year — each category's total for that year (Rent, Electricity, Stationary, etc.) shows here. Press "View" on a category to see all its entries date-wise.</p>
 <label>Select Year</label>
 <select id="ledgerYearSelect" onchange="renderLedgerSummary()"></select>
 <div id="ledgerSummaryArea" style="margin-top:8px;"></div>
@@ -1612,13 +1725,13 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <hr style="margin:10px 0;">
 <h3>🔒 Staff Security Deposit</h3>
-<p class="msg" style="margin-top:0;">Staff agreement ke tahat salary se security deduct hoti hai aur school ke paas <b>held</b> rehti hai; session ke end par <b>wapas</b> kar di jaati hai. Deduction monthly salary table ke <b>Security</b> column mein aur neeche list mein nazar aati hai.</p>
+<p class="msg" style="margin-top:0;">Under the staff agreement, a security amount is deducted from the salary and <b>held</b> by the school; it is <b>returned</b> at the end of the session. The deduction appears in the <b>Security</b> column of the monthly salary table and in the list below.</p>
 <div class="row">
   <div class="col"><label>Staff</label><select id="secStaff"></select></div>
   <div class="col"><label>Security Amount (PKR)</label><input type="number" id="secAmount" min="0" placeholder="e.g. 5000"></div>
 </div>
 <div class="row">
-  <div class="col"><label>Collect over</label><select id="secPlan"><option value="1m">1 month (poora aik dafa)</option><option value="2m">2 months (aadha + aadha)</option><option value="yearly">Yearly (saal mein aik dafa)</option></select></div>
+  <div class="col"><label>Collect over</label><select id="secPlan"><option value="1m">1 month (whole, one time)</option><option value="2m">2 months (half + half)</option><option value="yearly">Yearly (once a year)</option></select></div>
   <div class="col"><label>Start Month</label><input type="month" id="secStartMonth"></div>
   <div class="col" style="display:flex; align-items:flex-end;"><button class="green" onclick="saveStaffSecurity()">💾 Save / Update</button></div>
 </div>
@@ -1626,7 +1739,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <hr style="margin:10px 0;">
 <h3>📈 Teacher Increment</h3>
-<p class="msg" style="margin-top:0;">Har saal increment. % chunein (5%–30%) → <b>Apply Now</b> se salary abhi barh jati hai, ya <b>Auto</b> se har naye session (March) par khud lag jati hai. Nayi salary agle mahine se chalti hai.</p>
+<p class="msg" style="margin-top:0;">Yearly increment. Choose a % (5%–30%) → <b>Apply Now</b> raises the salary immediately, or <b>Auto</b> applies it automatically each new session (March). The new salary takes effect from next month.</p>
 <label style="display:flex; align-items:center; gap:6px; cursor:pointer; margin:4px 0;"><input type="checkbox" id="incAuto" onchange="toggleAutoIncrement()" style="width:auto; margin:0;"> Auto-apply har naye session (March) par</label>
 <div class="row">
   <div class="col"><label>Staff</label><select id="incStaff"></select></div>
@@ -1805,7 +1918,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
     </div>
   </div>
   <div id="freeStudentsContainer">
-    <p class="msg">Aap Upar Diye Gaye Buttons Se Koi Bhi Category Select Karein</p>
+    <p class="msg">Select any category from the buttons above.</p>
   </div>
   <div class="row" style="margin-top:4px">
     <div class="col"><button class="blue" onclick="printReportDiv('freeStudentsContainer','Free Students Detail')">🖨️ Print</button></div>
@@ -1815,7 +1928,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div id="admin-smsSettings" class="adminPage card" style="display:none">
   <h3>📱 SMS Message Settings</h3>
-  <p class="msg">Write out both messages. Writing <b>{month}</b> inserts the current English month+year, <b>{monthUrdu}</b> inserts the current Urdu month name. Writing <b>{amount}</b> (this month's due), <b>{prevDue}</b> (previous months' unpaid balance), <b>{arrears}</b> (Promotion Fee + Stationary Fee + Arrears all added together as one combined "Baqaya" number, so the message stays short), and <b>{total}</b> (grand total of everything) insert each student's own real numbers — these fill in accurately per-student, including on a class-wide send, since every family automatically gets their own personalized amount.</p>
+  <p class="msg">Write out both messages. Writing <b>{month}</b> inserts the current English month+year, <b>{monthUrdu}</b> inserts the current Urdu month name. Writing <b>{amount}</b> (this month's due), <b>{prevDue}</b> (previous months' unpaid balance), <b>{arrears}</b> (Promotion Fee + Stationary Fee + Arrears all added together as one combined "outstanding" number, so the message stays short), and <b>{total}</b> (grand total of everything) insert each student's own real numbers — these fill in accurately per-student, including on a class-wide send, since every family automatically gets their own personalized amount.</p>
   <label>Message 1</label>
   <div class="row">
     <div class="col"><textarea id="smsTpl1" rows="4" style="height:70px;" dir="rtl"></textarea></div>
@@ -1975,7 +2088,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
   <div class="row" style="align-items:flex-end;" id="resultSessionStartMonthRow">
     <div class="col">
-      <label>Session Start Month <span style="font-weight:normal; color:#999;">(school's session kis month se shuru hota hai)</span></label>
+      <label>Session Start Month <span style="font-weight:normal; color:#999;">(which month the school's session starts in)</span></label>
       <select id="resultSessionStartMonthSelect" onchange="resultSessionStartMonthChanged()">
         <option value="1">January</option>
         <option value="2">February</option>
@@ -2303,7 +2416,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <p style="font-size:9px; color:var(--muted); margin:0 0 6px;">Friday only runs the first few periods, then Activity time until dismissal — no break.</p>
   <div class="row">
     <div class="col"><label>Periods Before Friday Off</label><input type="number" id="ttFridayPeriods" value="3" min="1" onchange="saveTtBell()"></div>
-    <div class="col"><label>Friday Dismissal (Chutti) Time</label><input type="time" id="ttFridayOff" value="12:00" onchange="saveTtBell()"></div>
+    <div class="col"><label>Friday Dismissal Time</label><input type="time" id="ttFridayOff" value="12:00" onchange="saveTtBell()"></div>
   </div>
 </div>
 
@@ -2600,7 +2713,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
     <div class="col"><label>Date</label><input type="date" id="taShortLeaveDate"></div>
     <div class="col"><label>Leaving Time <span style="font-weight:400;font-size:10px;color:#888;">(optional)</span></label><input type="time" id="taShortLeaveTime"></div>
   </div>
-  <p class="msg" style="margin:0 0 4px;">Agar leaving time school chhutti se aakhri 1 ghante mein ho, to ye short leave <b>count nahi</b> hoti (attendance Present rehti hai).</p>
+  <p class="msg" style="margin:0 0 4px;">If the leaving time is within the last 1 hour of school dismissal, this short leave is <b>not counted</b> (attendance stays Present).</p>
   <label>Reason</label><textarea id="taShortLeaveReason" rows="2"></textarea>
   <button class="purple" onclick="submitShortLeave()">📨 Submit Short Leave</button>
 </div>
@@ -2643,7 +2756,7 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
 
 <div class="card">
   <h3 style="margin-top:0;">🔑 My Account</h3>
-  <p class="msg" style="margin-top:0;">Login password change karne k liye top bar me "🔑 Change Password" button use karo. Yahan sirf attendance PIN set hoti hai.</p>
+  <p class="msg" style="margin-top:0;">To change the login password, use the "🔑 Change Password" button in the top bar. Only the attendance PIN is set here.</p>
   <h4 style="margin:12px 0 4px;">Attendance PIN</h4>
   <label>New PIN (4-6 digits)</label>
   <div style="display:flex; gap:4px; align-items:center;"><input type="password" inputmode="numeric" maxlength="6" id="myAccountNewPin" style="margin:3px 0;"><button type="button" class="gray" style="width:auto; padding:5px 8px; margin:3px 0;" onclick="togglePwd('myAccountNewPin', this)">👁️ Show</button></div>
@@ -3070,6 +3183,11 @@ body.dark .admFormTable td, body.dark .admFormTable input{ background:#fff; colo
   <label>Date</label><input type="date" id="srMarkDate" onchange="renderStudentRecordMarkForm()">
   <div id="srMarkFormWrap" style="margin-top:8px;"></div>
   <button class="green" style="margin-top:8px;" onclick="saveStudentRecordDay()">💾 Save This Day</button>
+  <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line);">
+    <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; margin:0;"><input type="checkbox" id="srAbsentSmsEnabled" checked style="width:auto; margin:0;" onchange="saveAbsentSmsSetting()"> 📩 SMS the parent when a student is absent (via SMS Bridge)</label>
+    <textarea id="srAbsentSmsTpl" rows="2" style="margin-top:7px;" oninput="saveAbsentSmsSetting()"></textarea>
+    <p class="msg" style="text-align:left; font-size:9.5px; margin:3px 0 0;">Placeholders: <b>{name}</b> {class} {date} {school} &nbsp;·&nbsp; On save, the parent of each absent student is SMSed once (after confirm).</p>
+  </div>
 </div>
 
 <div class="card" id="srHolidayCard" style="display:none;">
@@ -4024,7 +4142,7 @@ if (typeof module !== "undefined" && module.exports) { module.exports = QRCodeLi
    shows a one-tap "reload now" banner instead of requiring a manual
    cache clear.
    ================================================================ */
-const APP_BUILD_VERSION = "2026-12-10.79";
+const APP_BUILD_VERSION = "2026-12-21.83";
 
 /* A gentle "kids happily walking to school" illustration shown behind the
    login card (Choice/Admin/User/Parent screens) — hand-drawn as inline
@@ -5172,7 +5290,7 @@ async function ampsEnsureDocsMany(list, keys){
 function ampsDocGuard(s, type){
   if(!s) return false;
   if(ampsDocsMissingKeys(s, [type]).length){
-    alert("Is student ke documents abhi Firebase se load ho rahe hain (ya internet nahi hai) — thori der baad dobara try karein.");
+    alert("This student's documents are still loading from Firebase (or there is no internet) — please try again in a little while.");
     ampsEnsureDocs(s, [type]);
     return false;
   }
@@ -5559,13 +5677,13 @@ function fbDeleteUser(id){
    functions/paths as normal saves, so every other device then pulls them
    down exactly like any other synced record. */
 function fbForcePushAllLocalData(){
-  if(!fbDb || !fbSignedIn){ alert("Pehle Firebase se connect/sign-in hona zaroori hai."); return; }
-  if(!confirm("Is device ka MAUJOODA Students, Staff aur App Users data Firebase par upload ho jayega. Yeh sirf us device se chalayen jahan yeh counts sahi/mukammal hon. Continue?")) return;
+  if(!fbDb || !fbSignedIn){ alert("Please connect/sign in to Firebase first."); return; }
+  if(!confirm("This device's CURRENT Students, Staff and App Users data will be uploaded to Firebase. Run this only from the device where these counts are correct/complete. Continue?")) return;
   let count = 0;
   students.forEach(s=>{ fbSyncStudent(s, true); count++; });
   staffMembers.forEach(s=>{ fbSyncStaff(s); count++; });
   appUsers.forEach(u=>{ fbSyncUser(u); count++; });
-  alert(count + " records Firebase par push karne ke liye queue ho gaye hain — kuch second mein upload ho jayenge (upar 🟡 Syncing dikhega, phir 🟢 Synced).");
+  alert(count + " records have been queued to push to Firebase — they will upload in a few seconds (🟡 Syncing shows above, then 🟢 Synced).");
 }
 function fbPullAllUsers(){
   if(!fbDb || !fbSignedIn) return Promise.resolve();
@@ -6462,7 +6580,7 @@ function sendViaSmsBridge(items){
   let limitNote = totalToday >= 190 ? "\n\n⚠️ You've reached/passed the Bridge phone's 190/day safety limit — further messages today may wait until tomorrow." : (totalToday >= 160 ? `\n\n⚠️ ${totalToday}/190 queued today — getting close to the daily limit.` : `\n\n(${totalToday}/190 queued today)`);
   let statusEl = document.getElementById("smsBridgeStatusMsg");
   if(statusEl) statusEl.textContent = `${totalToday}/190 messages queued today.`;
-  alert(`✅ ${items.length} message(s) queued — your school's SMS Bridge phone will send ${items.length>1?"them":"it"} out automatically.${limitNote}`);
+  ampsToast(`✅ ${items.length} message(s) queued — your SMS Bridge phone will send them automatically.${limitNote}`);
 }
 
 /* Returns the best available contact number for a student (Father's contact first). */
@@ -6487,19 +6605,26 @@ function waToStudent(studentId){
     let v = String(val||"").trim();
     if(v && !opts.find(o => o.num === v)) opts.push({ num:v, label:label });
   };
-  push(s.contactForeign, "🌍 Foreign / WhatsApp");
-  push(s.contact, "Contact #1");
-  push(s.contact2, "Contact #2");
+  // Prefer the number(s) ticked as having WhatsApp. If none ticked (or empty),
+  // fall back to every saved number.
+  if(s.wa1) push(s.contact, "Contact #1 (WhatsApp)");
+  if(s.wa2) push(s.contact2, "Contact #2 (WhatsApp)");
+  if(s.waF) push(s.contactForeign, "🌍 Foreign (WhatsApp)");
+  if(!opts.length){
+    push(s.contactForeign, "🌍 Foreign / WhatsApp");
+    push(s.contact, "Contact #1");
+    push(s.contact2, "Contact #2");
+  }
   if(!opts.length){ alert(s.n + " has no Contact Number saved!"); return; }
   let num;
   if(opts.length === 1){
     num = opts[0].num;
   } else {
     let menu = opts.map((o,i) => (i+1) + ") " + o.label + "  —  " + o.num).join("\n");
-    let ans = prompt("WhatsApp " + s.n + " — number chunein:\n\n" + menu + "\n\nNumber (1-" + opts.length + ") likhein:", "1");
+    let ans = prompt("WhatsApp " + s.n + " — choose a number:\n\n" + menu + "\n\nEnter number (1-" + opts.length + "):", "1");
     if(ans === null) return; // cancelled
     let idx = parseInt(ans, 10) - 1;
-    if(isNaN(idx) || idx < 0 || idx >= opts.length){ alert("Ghalat choice — 1 se " + opts.length + " ke darmiyan likhein."); return; }
+    if(isNaN(idx) || idx < 0 || idx >= opts.length){ alert("Invalid choice — enter 1 to " + opts.length + "."); return; }
     num = opts[idx].num;
   }
   // For a foreign number the parent saves it with +country code (kept as-is);
@@ -7188,7 +7313,7 @@ function formatPhoneInput(el){
   el.value = d.length > 4 ? d.slice(0, 4) + "-" + d.slice(4) : d;
 }
 
-const NAV_LABELS={0:"🏠 Dashboard",1:"🎓 Enrollment",2:"💰 Fee",3:"📋 Class Wise",4:"🚪 Withdrawal",5:"💾 Backup",6:"🏛️ Administration",7:"📈 Promote Students",8:"🗑️ Recycle Bin",9:"📝 Student Result",11:"🖨️ Print Paper",12:"📅 Date Sheet",13:"🗓️ Time Table",14:"👨‍🏫 Teacher Section",15:"🎯 Teacher Quiz",16:"💡 Share Ideas",17:"🖼️ AMPS Activity Media",18:"📋 Student Class Record",19:"🎂 Birth Certificate",20:"📚 Educational Data for Student",29:"🖨️ Photo Print Transfer"};
+const NAV_LABELS={0:"🏠 Dashboard",1:"🎓 Enrollment",2:"💰 Fee",3:"📋 Class Wise",4:"🚪 Withdrawal",5:"💾 Backup",6:"🏛️ Administration",7:"📈 Promote Students",8:"🗑️ Recycle Bin",9:"📝 Student Result",11:"🖨️ Print Paper",12:"📅 Date Sheet",13:"🗓️ Time Table",14:"👨‍🏫 Teacher Section",15:"🎯 Teacher Quiz",16:"💡 Share Ideas",17:"🖼️ AMPS Activity Media",18:"📋 Student Class Record",19:"🎂 Birth Certificate",20:"📚 Educational Data for Student",29:"🖨️ Photo Print Transfer",30:"🔔 Absent & Fee Reminders"};
 /* Manual refresh (🔄 button, top bar) — re-pulls whatever Firebase stores
    are relevant to the currently open tab, then re-runs showTab() for that
    same tab so its existing per-tab init/render logic picks up the fresh
@@ -7313,7 +7438,11 @@ function showTab(n){
   }
   if(n==0) amps_safeInitStep(initDashboard);
   if(n==1 && fbDb && fbSignedIn) amps_safeInitStep(() => ampsAfterPulls([fbPullAllStudents()], () => loadStudents()));
-  if(n==2) amps_safeInitStep(loadClassFeeList);
+  if(n==2){
+    amps_safeInitStep(loadClassFeeList);
+    amps_safeInitStep(loadFeeSmsSetting);
+    amps_safeInitStep(() => setTimeout(maybeSendFeeReminderSms, 500));
+  }
   if(n==5) amps_safeInitStep(() => {loadStudents(); let lb=localStorage.getItem(amps_lsKey("lastBackup")); if(lb) document.getElementById("lastBackup").innerText=lb;});
   if(n==6){
     amps_safeInitStep(aInit);
@@ -7324,6 +7453,7 @@ function showTab(n){
     amps_safeInitStep(() => { if(fbDb && fbSignedIn) ampsAfterPulls([fbPullAllRecycleBin()], loadRecycleBin); });
     amps_safeInitStep(loadRecycleBin);
   }
+  if(n==30) amps_safeInitStep(initRemindersTab);
   if(n==9) amps_safeInitStep(initResultTab);
   if(n==11) amps_safeInitStep(initPaper2Tab);
   if(n==12) amps_safeInitStep(initDateSheetTab);
@@ -7528,13 +7658,97 @@ function renderDashboard(){
   // enrolled right now — a withdrawn/left student shouldn't inflate this
   // count, even though their record is still kept (for history/reports).
   let total = students.filter(s => !s.withdrawData).length;
+  // Greeting + date line (modern dashboard header)
+  try{
+    let hello = document.getElementById("dashHello");
+    if(hello){
+      let h=new Date().getHours();
+      let g, em;
+      if(h<5){ g="Good night"; em="🌙"; }
+      else if(h<12){ g="Good morning"; em="🌅"; }
+      else if(h<17){ g="Good afternoon"; em="☀️"; }
+      else if(h<21){ g="Good evening"; em="🌆"; }
+      else { g="Good night"; em="🌙"; }
+      hello.textContent = g+" "+em;
+    }
+    let dl = document.getElementById("dashDateLine");
+    if(dl){ dl.textContent = new Date().toLocaleDateString(undefined,{weekday:'long', day:'numeric', month:'long', year:'numeric'}) + " · Here's your school at a glance"; }
+  }catch(e){}
   el.innerHTML = `
-    <div class="dashCard" style="border-top-color:var(--uniform);"><div class="dashNum">${countActiveStaffMembers()}</div><div class="dashLabel">Staff Members</div></div>
-    <div class="dashCard" style="border-top-color:var(--info);"><div class="dashNum">${countActiveAppUsers()}</div><div class="dashLabel">App Users</div></div>
-    <div class="dashCard" style="border-top-color:var(--heading);"><div class="dashNum">${total}</div><div class="dashLabel">Total Students</div></div>
-    <div class="dashCard" style="border-top-color:var(--danger);"><div class="dashNum">${recycleBinData.length}</div><div class="dashLabel">Recycle Bin</div></div>
+    <div class="statTile"><div class="ic i-b">🎓</div><div class="big">${total}</div><div class="lab">Total Students</div></div>
+    <div class="statTile"><div class="ic i-g">👨‍🏫</div><div class="big">${countActiveStaffMembers()}</div><div class="lab">Staff Members</div></div>
+    <div class="statTile"><div class="ic i-gd">👥</div><div class="big">${countActiveAppUsers()}</div><div class="lab">App Users</div></div>
+    <div class="statTile"><div class="ic i-r">🗑️</div><div class="big">${recycleBinData.length}</div><div class="lab">Recycle Bin</div></div>
   `;
   updateBinBadge();
+  // Students-by-class mini chart (reuses existing chart CSS)
+  try{
+    let cc = document.getElementById("dashClassChart0");
+    if(cc){
+      let set = {};
+      students.filter(s=>!s.withdrawData).forEach(s=>{ let c=String(s.c||'').trim(); if(c) set[c]=(set[c]||0)+1; });
+      let order = (typeof CLASS_LIST!=='undefined' && CLASS_LIST.length) ? CLASS_LIST : Object.keys(set);
+      let entries = order.map(c=>[c,set[c]||0]).filter(e=>e[1]>0);
+      if(!entries.length){ cc.innerHTML='<p class="msg">No student records yet.</p>'; }
+      else{
+        let max = Math.max(...entries.map(e=>e[1]));
+        cc.innerHTML = entries.map(([cls,n])=>`<div class="chartRow"><div class="chartLabel">${escapeHTML(cls)}</div><div class="chartBarWrap"><div class="chartBarFill" style="width:${Math.round(n/max*100)}%"></div></div><div class="chartCount">${n}</div></div>`).join('');
+      }
+    }
+  }catch(e){}
+  // Pending-fee mini summary (reuses computeFeeDueReminders)
+  try{
+    let fm = document.getElementById("dashFeeMini");
+    if(fm && typeof computeFeeDueReminders==='function'){
+      let list = computeFeeDueReminders();
+      if(!list.length){ fm.innerHTML='<p class="msg">✅ No overdue fee from previous months.</p>'; }
+      else{
+        let totalDue = list.reduce((a,x)=>a+(x.totalDue||0),0);
+        fm.innerHTML = `<p style="margin:0 0 8px;"><b>${list.length}</b> student(s) have pending fee — total <b style="color:var(--danger);">Rs ${totalDue.toLocaleString()}</b>.</p>` +
+          list.slice(0,5).map(x=>`<div class="chartRow" style="align-items:center;"><div class="chartLabel" style="flex:2; white-space:normal;">${escapeHTML(x.s.n)} <span style="color:#888; font-size:9px;">(${escapeHTML(x.s.c)})</span></div><div style="flex:1; text-align:right; color:var(--danger); font-weight:700;">Rs ${x.totalDue}</div></div>`).join('') +
+          (list.length>5?`<p class="msg">+ ${list.length-5} more student(s).</p>`:'') +
+          `<button class="orange" style="width:auto; padding:5px 12px; margin-top:8px;" onclick="goToPendingFeeMessaging()">📱 Message Pending Families</button>`;
+      }
+    }
+  }catch(e){}
+  // Fee Collection summary + month-wise chart (collected vs pending)
+  try{
+    let fc = document.getElementById("dashFeeChart");
+    if(fc && typeof feeTransactions !== 'undefined'){
+      let collectedByMonth = {}, pendingByMonth = {};
+      feeTransactions.forEach(t=>{ let m = t.month || String(t.date||'').slice(0,7); if(m){ collectedByMonth[m] = (collectedByMonth[m]||0) + (Number(t.amount)||0); } });
+      students.filter(s=>!s.withdrawData).forEach(s=>{
+        let led = s.ledger || {};
+        Object.keys(led).forEach(m=>{ let e = led[m]; let bal = (e.due||0) - (e.paid||0); if(bal>0) pendingByMonth[m] = (pendingByMonth[m]||0) + bal; });
+      });
+      let cm = new Date().toISOString().slice(0,7);
+      let lmD = new Date(); lmD.setMonth(lmD.getMonth()-1); let lm = lmD.toISOString().slice(0,7);
+      let year = cm.slice(0,4);
+      let thisCol = collectedByMonth[cm]||0, thisPen = pendingByMonth[cm]||0;
+      let lastPen = pendingByMonth[lm]||0;
+      let yearCol = Object.keys(collectedByMonth).filter(m=>m.slice(0,4)===year).reduce((a,m)=>a+collectedByMonth[m],0);
+      let allMonths = Array.from(new Set(Object.keys(collectedByMonth).concat(Object.keys(pendingByMonth)))).sort();
+      let months = allMonths.slice(-12);
+      let mLabel = (m)=> (typeof formatMonthLabel==='function') ? formatMonthLabel(m) : m;
+      let money = (n)=> "Rs " + (Number(n)||0).toLocaleString();
+      let summary = `<div style="font-size:12px; line-height:1.95; margin-bottom:8px;">`
+        + `<div>📅 <b>This month</b> (${mLabel(cm)}): Collected <b style="color:#1e8e5a;">${money(thisCol)}</b> · Pending <b style="color:#d14343;">${money(thisPen)}</b></div>`
+        + `<div>⏮️ <b>Last month</b> (${mLabel(lm)}): Pending <b style="color:#d14343;">${money(lastPen)}</b></div>`
+        + `<div>📆 <b>This year</b> (${year}): Collected <b style="color:#16325C;">${money(yearCol)}</b></div>`
+        + `</div>`;
+      let bars = '';
+      if(months.length){
+        let maxV = Math.max(1, ...months.map(m=>Math.max(collectedByMonth[m]||0, pendingByMonth[m]||0)));
+        bars = `<div style="font-size:11px; color:#6b7890; font-weight:700; margin:8px 0 4px;">Month-wise collection (green) &amp; pending (red):</div>`
+          + months.map(m=>{
+            let col = collectedByMonth[m]||0, pen = pendingByMonth[m]||0;
+            return `<div style="margin:6px 0;"><div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:700;"><span style="color:#6b7890;">${mLabel(m)}</span><span><span style="color:#1e8e5a;">${money(col)}</span> &nbsp; <span style="color:#d14343;">${money(pen)}</span></span></div>`
+              + `<div style="display:flex; gap:3px; margin-top:3px;"><div style="height:11px; border-radius:5px; background:linear-gradient(90deg,#1e8e5a,#56c58a); width:${Math.round(col/maxV*100)}%; min-width:2px;"></div><div style="height:11px; border-radius:5px; background:linear-gradient(90deg,#d14343,#f08a8a); width:${Math.round(pen/maxV*100)}%;"></div></div></div>`;
+          }).join('');
+      }
+      fc.innerHTML = summary + bars;
+    }
+  }catch(e){}
 }
 /* A Staff member marked "Left" keeps their record (for history/reports —
    same as a withdrawn student), but shouldn't inflate the Dashboard/Admin
@@ -7585,7 +7799,7 @@ function renderFeeDueReminders(){
       <div class="chartLabel" style="flex:2; white-space:normal;">${escapeHTML(x.s.n)} <span style="color:#888; font-size:9px;">(${escapeHTML(x.s.c)})</span></div>
       <div style="flex:1; text-align:right; color:var(--danger); font-weight:bold;">Rs. ${x.totalDue}</div>
       <div style="flex:1; text-align:right; font-size:10px; color:#A6342A;">${x.daysOverdue}d overdue</div>
-      <div style="flex:0.6; text-align:right;"><button class="orange smallBtn" onclick="smsToStudent(${x.s.id})">📱</button> <button class="green smallBtn" title="${x.s.hasWa?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${x.s.id})">🟢${x.s.hasWa?'✔️':''}</button></div>
+      <div style="flex:0.6; text-align:right;"><button class="orange smallBtn" onclick="smsToStudent(${x.s.id})">📱</button> <button class="green smallBtn" title="${remHasWa(x.s)?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${x.s.id})">🟢${remHasWa(x.s)?'✔️':''}</button></div>
     </div>`).join('');
   let more = list.length > 8 ? `<p class="msg">+ ${list.length - 8} more student(s) with overdue fee.</p>` : '';
   body.innerHTML = `<p style="font-size:11px; color:#666; margin:0 0 6px 0;"><b>${list.length}</b> student(s) have pending fee from previous months.</p>${rows}${more}<button class="orange" style="width:auto; padding:4px 10px; margin-top:6px;" onclick="goToPendingFeeMessaging()">📱 Message Pending Families</button>`;
@@ -7623,10 +7837,10 @@ function renderAdminOverview(){
   let el = document.getElementById("adminOverviewStats");
   if(!el) return;
   el.innerHTML = `
-    <div class="dashCard" style="border-top-color:var(--uniform);"><div class="dashNum">${countActiveStaffMembers()}</div><div class="dashLabel">Staff Members</div></div>
-    <div class="dashCard" style="border-top-color:var(--info);"><div class="dashNum">${countActiveAppUsers()}</div><div class="dashLabel">App Users</div></div>
-    <div class="dashCard" style="border-top-color:var(--heading);"><div class="dashNum">${students.filter(s => !s.withdrawData).length}</div><div class="dashLabel">Total Students</div></div>
-    <div class="dashCard" style="border-top-color:var(--danger);"><div class="dashNum">${recycleBinData.length}</div><div class="dashLabel">Recycle Bin</div></div>
+    <div class="statTile"><div class="ic i-g">👨‍🏫</div><div class="big">${countActiveStaffMembers()}</div><div class="lab">Staff Members</div></div>
+    <div class="statTile"><div class="ic i-gd">👥</div><div class="big">${countActiveAppUsers()}</div><div class="lab">App Users</div></div>
+    <div class="statTile"><div class="ic i-b">🎓</div><div class="big">${students.filter(s => !s.withdrawData).length}</div><div class="lab">Total Students</div></div>
+    <div class="statTile"><div class="ic i-r">🗑️</div><div class="big">${recycleBinData.length}</div><div class="lab">Recycle Bin</div></div>
   `;
 }
 
@@ -8078,7 +8292,7 @@ async function attemptAdminLogin(){
   if(overlay) overlay.remove();
   unlockBodyScrollForOverlay();
   updateSessionBar();
-  showTab(6);
+  showTab(0);
   showSplashThenReveal();
   fbAutoSignIn();
   setTimeout(checkBackupReminder, 1600);
@@ -8348,7 +8562,7 @@ function adminRunSectionInit(sectionElId, fn){
       let notice = document.createElement("p");
       notice.className = "msg";
       notice.style.color = "red";
-      notice.textContent = "⚠️ Yeh section load karte waqt masla aa gaya. Dobara is button par tap karke try karain, ya 🐞 Debug Console (top-right) khol kar error dekhain.";
+      notice.textContent = "⚠️ A problem occurred while loading this section. Tap this button to try again, or open the 🐞 Debug Console (top-right) to see the error.";
       el.insertBefore(notice, el.firstChild);
     }
   }
@@ -8543,6 +8757,59 @@ function closeDictionary(){
   let ov = document.getElementById("dictionaryOverlay");
   if(ov) ov.remove();
 }
+/* ===== AMPS Academy — single entry that opens a card menu of the offline
+   learning apps (Kids Learning / Dictionary / Grammar). Replaces the three
+   separate top-bar icons so the bar stays clean and new learning apps can be
+   added later without crowding it. Each card just calls the existing
+   open<App>() overlay — no logic/data change to those apps. ===== */
+function hubCard(icon,title,desc,action,c1,c2){
+  return '<div onclick="'+action+'" style="cursor:pointer; background:#fff; color:#1b2430; border-radius:18px; padding:16px 18px; display:flex; align-items:center; gap:15px; box-shadow:0 10px 26px rgba(0,0,0,.28);">'
+    + '<div style="width:58px; height:58px; border-radius:16px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:29px; background:linear-gradient(135deg,'+c1+','+c2+');">'+icon+'</div>'
+    + '<div style="flex:1;"><div style="font-weight:800; font-size:16px;">'+title+'</div><div style="font-size:12px; color:#6b7890; margin-top:3px;">'+desc+'</div></div>'
+    + '<div style="font-size:24px; color:#c3cde0;">&rsaquo;</div></div>';
+}
+function openLearningHub(){
+  if(document.getElementById("learningHubOverlay")) return;
+  let ov = document.createElement("div");
+  ov.id = "learningHubOverlay";
+  ov.style.cssText = "position:fixed; inset:0; z-index:300000; background:linear-gradient(160deg,#16325C,#0F2444); color:#fff; display:flex; flex-direction:column; overflow:auto;";
+  ov.innerHTML =
+    '<div style="flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:9px 10px;">'
+    + '<button type="button" onclick="closeLearningHub()" style="background:#fff; color:#16325C; border:0; border-radius:10px; padding:7px 13px; font-weight:800; font-size:13px; width:auto; margin:0;">&larr; Back to AMPS</button>'
+    + '<span style="font-weight:800; font-size:15px;">🎓 AMPS Academy</span></div>'
+    + '<div style="text-align:center; padding:8px 16px 2px;"><div style="font-size:23px; font-weight:800;">AMPS Academy</div><div style="font-size:12px; opacity:.82; margin-top:3px;">Fun, offline learning apps for students</div></div>'
+    + '<div style="display:grid; grid-template-columns:1fr; gap:13px; padding:18px 16px 28px; max-width:520px; margin:0 auto; width:100%;">'
+    + hubCard('🎒','AMPS Kids Learning','ABC, numbers, maths, duas &amp; stories','closeLearningHub(); openSeekho();','#f5a623','#ff7b7b')
+    + hubCard('📙','AMPS Dictionary','English &harr; Urdu &middot; 22,000+ words','closeLearningHub(); openDictionary();','#2f6fed','#5aa0ff')
+    + hubCard('📖','AMPS Grammar Learning','English + Urdu grammar lessons','closeLearningHub(); openGrammar();','#1e8e5a','#56c58a')
+    + '</div>';
+  document.body.appendChild(ov);
+}
+function closeLearningHub(){ let ov=document.getElementById("learningHubOverlay"); if(ov) ov.remove(); }
+/* ===== Display menu — one icon that groups the appearance controls
+   (Dark mode / Theme colour / Brightness & contrast) so the top bar stays
+   clean. Each item just calls the existing function — no logic change. ===== */
+function displayMenuItem(icon,title,badge,action){
+  return '<div onclick="'+action+'" style="cursor:pointer; display:flex; align-items:center; gap:12px; padding:12px; border:1px solid #e4e9f2; border-radius:12px; margin-top:8px;">'
+    + '<div style="font-size:20px;">'+icon+'</div><div style="flex:1; font-weight:700; color:#1b2430;">'+title+'</div>'
+    + '<div style="font-size:12px; color:#6b7890; font-weight:700;">'+badge+' &rsaquo;</div></div>';
+}
+function openDisplayMenu(){
+  if(document.getElementById("displayMenuOverlay")) return;
+  let isDark=false; try{ isDark=document.body.classList.contains("dark"); }catch(e){}
+  let ov=document.createElement("div");
+  ov.id="displayMenuOverlay";
+  ov.style.cssText="position:fixed; inset:0; z-index:300000; background:rgba(8,20,40,.55); display:flex; align-items:center; justify-content:center; padding:18px;";
+  ov.onclick=function(e){ if(e.target===ov) closeDisplayMenu(); };
+  ov.innerHTML='<div style="background:#fff; border-radius:18px; padding:16px; width:100%; max-width:330px; box-shadow:0 18px 50px rgba(0,0,0,.4);">'
+    + '<div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;"><b style="font-size:15px; color:#16325C;">🎨 Display</b><button onclick="closeDisplayMenu()" style="width:auto; background:#eef1f7; color:#16325C; border:0; border-radius:8px; padding:4px 11px; font-weight:800; margin:0;">✕</button></div>'
+    + displayMenuItem('🌙','Dark mode', (isDark?'On':'Off'), 'closeDisplayMenu(); toggleDarkMode();')
+    + displayMenuItem('🎨','Theme colour', 'Change', 'closeDisplayMenu(); openThemeModal();')
+    + displayMenuItem('🔆','Brightness &amp; contrast', 'Adjust', 'closeDisplayMenu(); openDisplayAdjustModal();')
+    + '</div>';
+  document.body.appendChild(ov);
+}
+function closeDisplayMenu(){ let ov=document.getElementById("displayMenuOverlay"); if(ov) ov.remove(); }
 function openMediaLink(){
   let url = getMediaLinkUrl().trim();
   if(!url){ alert("Admin ne abhi tak Media Link set nahi ki."); return; }
@@ -8623,7 +8890,7 @@ function renderPendingFeeArrearsTable(list){
   </div>
   <table><tr><th>#</th><th>Name</th><th>Class</th><th>Contact</th><th>Pending Due</th><th>Arrears</th><th>SMS</th></tr>`;
   list.forEach((x,i) => {
-    html += `<tr><td>${i+1}</td><td>${escapeHTML(x.s.n)}</td><td>${escapeHTML(x.s.c)}</td><td>${escapeHTML(studentSmsNumber(x.s) || '-')}</td><td>${x.totalDue}</td><td>${x.arrears}</td><td><button class="orange smallBtn" onclick="smsToStudent(${x.s.id})">📱</button> <button class="green smallBtn" title="${x.s.hasWa?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${x.s.id})">🟢${x.s.hasWa?'✔️':''}</button></td></tr>`;
+    html += `<tr><td>${i+1}</td><td>${escapeHTML(x.s.n)}</td><td>${escapeHTML(x.s.c)}</td><td>${escapeHTML(studentSmsNumber(x.s) || '-')}</td><td>${x.totalDue}</td><td>${x.arrears}</td><td><button class="orange smallBtn" onclick="smsToStudent(${x.s.id})">📱</button> <button class="green smallBtn" title="${remHasWa(x.s)?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${x.s.id})">🟢${remHasWa(x.s)?'✔️':''}</button></td></tr>`;
   });
   html += `</table>`;
   container.innerHTML = html;
@@ -9153,7 +9420,7 @@ async function saveAppUser(){
       }
     }catch(err){
       if(err && err.code === "PERMISSION_DENIED"){
-        showDuplicateExistsModal("Username", `<b>Username:</b> ${escapeHTML(username)}<br>Yeh username abhi hi kisi aur device se add ho chuka hai — dobara try karne se pehle list refresh karein.`);
+        showDuplicateExistsModal("Username", `<b>Username:</b> ${escapeHTML(username)}<br>This username was just added from another device — please refresh the list before trying again.`);
         return;
       }
       console.warn("Username claim couldn't be confirmed (connection issue) — saving locally and will retry the claim once online.", err);
@@ -9688,7 +9955,27 @@ function buildPpFeeHTML(s){
   }).join("");
   let payments = feeTransactions.filter(t=>String(t.sid)===String(s.id)).slice().sort((a,b)=> b.date.localeCompare(a.date));
   let paymentRows = payments.map(t=>`<tr><td>${fmtDMY(t.date)}</td><td>${escapeHTML(formatMonthLabel(t.month))}</td><td>${t.amount} PKR</td></tr>`).join("");
+  // In-portal "fee received" message (no SMS) — shows the latest payment so
+  // parents get a clear confirmation right inside the Parent Portal.
+  let latestPay = payments[0];
+  let URDU_ST = "direction:rtl; text-align:right; font-family:'Noto Naskh Arabic','Jameel Noori Nastaleeq',serif; line-height:1.9;";
+  let paidBanner = latestPay ? `
+    <div style="background:linear-gradient(135deg,#e6f6ee,#f3fbf6); border:1px solid #bfe6cf; border-left:5px solid #1E8E5A; border-radius:12px; padding:11px 13px; margin-bottom:11px; box-shadow:0 4px 12px rgba(30,142,90,.08);">
+      <div style="font-weight:800; color:#16723f; font-size:13px;">✅ Fee Received — Thank you! 🌟</div>
+      <div style="font-size:11px; color:#2b3340; margin-top:4px;">Your child <b>${escapeHTML(s.n||'')}</b>'s fee for <b>${escapeHTML(formatMonthLabel(latestPay.month))}</b> (<b>Rs. ${latestPay.amount}</b>) has been received on ${fmtDMY(latestPay.date)}.</div>
+      <div style="font-size:12.5px; color:#16723f; font-weight:700; margin-top:7px; ${URDU_ST}">آپ کے بچے کی <b>${escapeHTML(formatMonthLabel(latestPay.month))}</b> کی فیس (Rs. ${latestPay.amount}) وصول ہو گئی ہے۔ شکریہ! 🌟</div>
+    </div>` : '';
+  let todayDay = new Date().getDate();
+  let showFeeReminder = outstanding > 0 && (prevDue > 0 || todayDay > 10);
+  let reminderBanner = showFeeReminder ? `
+    <div style="background:linear-gradient(135deg,#fdecea,#fff5f4); border:1px solid #f3c6c2; border-left:5px solid #D14343; border-radius:12px; padding:11px 13px; margin-bottom:11px; box-shadow:0 4px 12px rgba(209,67,67,.08);">
+      <div style="font-weight:800; color:#a6342a; font-size:13px;">⚠️ Fee Reminder — Not yet paid</div>
+      <div style="font-size:11px; color:#2b3340; margin-top:4px;">Your child <b>${escapeHTML(s.n||'')}</b>'s fee is still pending (Outstanding: <b>Rs. ${outstanding}</b>). Please deposit your fee as soon as possible.</div>
+      <div style="font-size:12.5px; color:#a6342a; font-weight:700; margin-top:7px; ${URDU_ST}">آپ کے بچے کی فیس ابھی جمع نہیں ہوئی (باقی رقم: Rs. ${outstanding})۔ براہِ کرم جلد از جلد اپنی فیس جمع کروائیں۔ شکریہ</div>
+    </div>` : '';
   return `
+    ${reminderBanner}
+    ${paidBanner}
     <div style="font-size:9.5px; line-height:1.5; margin-bottom:6px;">
       <div style="display:flex;justify-content:space-between;"><span>Monthly Fee:</span><span>Rs. ${s.mf||0}</span></div>
       <div style="display:flex;justify-content:space-between;"><span>Promotion Fee:</span><span>Rs. ${promoFee}</span></div>
@@ -9715,27 +10002,40 @@ function buildPpResultHTML(s){
   let posMap = group ? computeClassPositions(group, rec.roster||[], rec) : {};
   return `<p class="msg" style="margin-top:0;">${escapeHTML(rec.term||'')} ${escapeHTML(String(rec.year||''))}</p>` + buildDmcHTML(rosterEntry, mk, extra, false, posMap[s.id]);
 }
+/* Visual Present/Absent/Leave bar chart for the Parent portal attendance
+   view — pure CSS bars (no library), prints fine, no data/logic change. */
+function attendanceBarHTML(present, absent, leave){
+  let tot = present + absent + leave; if(tot <= 0) tot = 1;
+  let seg = (n,c,lab)=>`<div style="display:flex; align-items:center; gap:7px; margin:5px 0;"><div style="width:64px; font-weight:700; color:#6b7890; font-size:11px;">${lab}</div><div style="flex:1; background:#eef1f7; border-radius:7px; height:17px; overflow:hidden;"><div style="height:100%; width:${Math.round(n/tot*100)}%; background:${c}; border-radius:7px; transition:width .6s ease;"></div></div><div style="width:28px; text-align:right; font-weight:800; font-size:12.5px; color:#1b2430;">${n}</div></div>`;
+  let pct = (present+absent) > 0 ? Math.round(present/(present+absent)*100) : 0;
+  return `<div style="margin:6px 0 12px;">`
+    + seg(present,'#1E8E5A','Present')
+    + seg(absent,'#D14343','Absent')
+    + seg(leave,'#C79A2B','Leave')
+    + `<div style="text-align:center; font-size:12.5px; color:#16325C; font-weight:800; margin-top:7px; background:#eef6f0; border-radius:8px; padding:5px;">Attendance: ${pct}%</div></div>`;
+}
 function buildPpClassRecordHTML(s){
   let recs = (typeof studentRecords !== "undefined" ? studentRecords : []).filter(r => r.cls === s.c);
   recs.sort((a,b) => String(b.month||"").localeCompare(String(a.month||"")));
   let rec = recs[0];
   let html = "";
   if(rec){
-    let present=0, absent=0, leave=0;
+    let present=0, absent=0, leave=0, absentDates=[];
     Object.keys(rec.days||{}).forEach(dateStr=>{
       if(rec.holidays && rec.holidays.includes(dateStr)) return;
       if(new Date(dateStr+"T00:00:00Z").getUTCDay()===0) return;
       let v = (rec.days[dateStr]||{})[s.id] || 'P';
-      if(v==='A') absent++; else if(v==='L') leave++; else present++;
+      if(v==='A'){ absent++; absentDates.push(dateStr); } else if(v==='L') leave++; else present++;
     });
+    absentDates.sort();
+    let lastAbsent = absentDates[absentDates.length-1];
+    let lastAbsentTxt = lastAbsent ? (typeof fmtDMY==='function' ? fmtDMY(lastAbsent) : lastAbsent) : '';
+    let absentBanner = lastAbsent ? `<div style="background:#FDECEC;border:1px solid #D14343;color:#9b1c1c;border-radius:10px;padding:9px 12px;margin:0 0 9px;font-size:13px;font-weight:600;line-height:1.5;">⚠️ Aap ka bacha <b>${escapeHTML(lastAbsentTxt)}</b> ko school se ghair-hazir (absent) raha${absentDates.length>1?` — is maheenе <b>${absentDates.length}</b> din absent`:''}. Baraye meharbani wajah bataein.<br><span style="font-family:'Noto Naskh Arabic',serif;direction:rtl;display:block;margin-top:3px;">آپ کا بچہ <b>${escapeHTML(lastAbsentTxt)}</b> کو اسکول سے غیر حاضر رہا۔ براہِ کرم وجہ بتائیں۔</span></div>` : '';
     let ev = (rec.evaluations && rec.evaluations[s.id]) || {};
     html = `
-      <p class="msg" style="margin-top:0;">${escapeHTML(rec.month||'')}</p>
-      <div class="row" style="margin-bottom:8px;">
-        <div class="col"><b>Present:</b> ${present}</div>
-        <div class="col"><b>Absent:</b> ${absent}</div>
-        <div class="col"><b>Leave:</b> ${leave}</div>
-      </div>
+      ${absentBanner}
+      <p class="msg" style="margin-top:0;">📅 ${escapeHTML(rec.month||'')}</p>
+      ${attendanceBarHTML(present, absent, leave)}
       <table><tbody>
         <tr><td>Weekly Test</td><td>${escapeHTML(ev.weeklyTest||'—')}</td></tr>
         <tr><td>Monthly Test</td><td>${escapeHTML(ev.monthlyTest||'—')}</td></tr>
@@ -9903,19 +10203,56 @@ function renderParentPortal(studentIds){
     </div>`;
   }
 
+  // ===== Fee-pending summary banner — shown the moment the parent opens the
+  // portal (before expanding any child), listing each child who owes and the
+  // amount, including any previous balance. English + proper Urdu. =====
+  let feeDueHTML = "";
+  if(pp.showFee){
+    let curMonthPP = new Date().toISOString().slice(0,7);
+    let dueKids = kids.filter(s => (typeof getStudentTotalOutstanding==='function' ? getStudentTotalOutstanding(s.id) : 0) > 0);
+    if(dueKids.length){
+      let total = dueKids.reduce((a,s)=>a + getStudentTotalOutstanding(s.id), 0);
+      let rowsEn = dueKids.map(s=>{
+        let out = getStudentTotalOutstanding(s.id);
+        let prev = (typeof getPreviousDue==='function') ? getPreviousDue(s.id, curMonthPP) : 0;
+        return `<div style="margin:3px 0;">• <b>${escapeHTML(s.n)}</b> — Outstanding Rs. ${out}${prev>0?` <span style="color:#B03A2E;">(incl. previous balance Rs. ${prev})</span>`:''}</div>`;
+      }).join("");
+      let rowsUr = dueKids.map(s=>{
+        let out = getStudentTotalOutstanding(s.id);
+        let prev = (typeof getPreviousDue==='function') ? getPreviousDue(s.id, curMonthPP) : 0;
+        return `<div style="margin:3px 0;">• <b>${escapeHTML(s.n)}</b> — بقایا ${out} روپے${prev>0?` (پچھلا بقایا ${prev} روپے شامل)`:''}</div>`;
+      }).join("");
+      feeDueHTML = `
+      <div class="card" style="background:#FDECEC; border:1px solid #D14343;">
+        <p style="margin:0 0 6px; font-size:16px; font-weight:800; color:#B03A2E;">⚠️ Fee Reminder — Payment Pending</p>
+        <div style="font-size:13.5px; color:#333; text-align:left; line-height:1.5;">
+          Your child${dueKids.length>1?"ren have":" has"} a pending fee. Please deposit as soon as possible.
+          ${rowsEn}
+          <div style="margin-top:5px; font-weight:800;">Total Outstanding: Rs. ${total}</div>
+        </div>
+        <div style="font-family:'Noto Naskh Arabic','Jameel Noori Nastaleeq',serif; direction:rtl; text-align:right; font-size:14px; color:#333; line-height:1.9; margin-top:9px; border-top:1px dashed #E3A9A9; padding-top:8px;">
+          آپ کے بچ${dueKids.length>1?'وں':'ے'} کی فیس ابھی تک جمع نہیں ہوئی۔ براہِ کرم جلد از جلد جمع کروائیں۔
+          ${rowsUr}
+          <div style="margin-top:5px; font-weight:800;">کل بقایا: ${total} روپے</div>
+        </div>
+      </div>`;
+    }
+  }
+
   overlay.innerHTML = `
     <div class="card" style="text-align:center; position:relative;">
       <div style="display:flex; align-items:center; justify-content:center; gap:8px;"><img src="" data-logo="school" style="height:34px;width:34px;border-radius:50%;"><h1 style="margin:0; font-size:16px;">AL-MUHIB PUBLIC SCHOOL</h1><img src="" data-logo="emblem" style="height:34px;width:34px;border-radius:50%;"></div>
       <h2 style="margin:10px 0 2px 0; color:var(--heading);">Welcome to Parent's Page</h2>
       <p class="msg" style="margin:0;">Check your child${kids.length>1?"ren's":"'s"} report</p>
     </div>
+    ${feeDueHTML}
     ${holidayHTML}
     ${AMPS_NEW.parentBannerHTML(kids)}
     <div class="card" style="text-align:center; cursor:pointer;" onclick="openMediaLink()">
       <h3 style="margin:0;">📱 Media Link</h3>
       <p class="msg" style="margin:4px 0 0;">Tap to open our TikTok / WhatsApp Group / Facebook page</p>
     </div>
-    ${pp.showSeekho ? `<div class="card" style="text-align:center; cursor:pointer; background:linear-gradient(135deg,#FFF1D6,#FFE1E1);" onclick="openSeekho()">
+    ${pp.showSeekho ? `<div class="card ampsBlink" style="text-align:center; cursor:pointer; background:linear-gradient(135deg,#FFF1D6,#FFE1E1);" onclick="openSeekho()">
       <h3 style="margin:0;">🎒 AMPS Kids Learning</h3>
       <p class="msg" style="margin:4px 0 0;">Tap to open — ABC, numbers, maths, duas, stories and more for your child</p>
     </div>` : ''}
@@ -10177,7 +10514,7 @@ function updateNotifyScreenHTML(){
   let n = aData.updateNotify || {};
   return `<div class="card" style="text-align:center; border:1.5px solid var(--gold,#c9a227);">
     <p style="font-size:32px; margin:0 0 8px;">🔔</p>
-    <p style="font-size:14px; margin:0 0 4px; white-space:pre-wrap;">${escapeHTML(n.message || "App update ho gayi hai. School se rabta karein ya WhatsApp par new app mangwa lein.")}</p>
+    <p style="font-size:14px; margin:0 0 4px; white-space:pre-wrap;">${escapeHTML(n.message || "The app has been updated. Please contact the school or get the new app on WhatsApp.")}</p>
   </div>`;
 }
 /* ================================================================
@@ -11615,7 +11952,7 @@ async function saveStaffInfo(){
       await withTimeout(fbRestSet("sync_data/staffCnicIndex/"+dbIndexKey(cnic), {id:newStaffId}), 4000);
     }catch(err){
       if(err && err.code === "PERMISSION_DENIED"){
-        showDuplicateExistsModal("Staff Member", `CNIC "${escapeHTML(cnic)}" abhi hi kisi aur device se add ho chuka hai — dobara try karne se pehle list refresh karein.`);
+        showDuplicateExistsModal("Staff Member", `CNIC "${escapeHTML(cnic)}" was just added from another device — please refresh the list before trying again.`);
         return;
       }
       console.warn("Staff CNIC claim couldn't be confirmed (connection issue) — saving locally and will retry the claim once online.", err);
@@ -11715,7 +12052,7 @@ async function updateStaffInfo(){
       if(oldCnic) fbRestRemove("sync_data/staffCnicIndex/"+dbIndexKey(oldCnic)).catch(()=>{});
     }catch(err){
       if(err && err.code === "PERMISSION_DENIED"){
-        showDuplicateExistsModal("Staff Member", `CNIC "${escapeHTML(newCnic)}" abhi hi kisi aur device se add ho chuka hai — dobara try karne se pehle list refresh karein.`);
+        showDuplicateExistsModal("Staff Member", `CNIC "${escapeHTML(newCnic)}" was just added from another device — please refresh the list before trying again.`);
         return;
       }
       console.warn("Staff CNIC claim couldn't be confirmed (connection issue) — saving locally and will retry the claim once online.", err);
@@ -12318,7 +12655,7 @@ function autoFillSharedSiblingFields(sibling){
   fillIfEmpty('stuContact', fmtPhone(sibling.contact));
   fillIfEmpty('stuContact2', fmtPhone(sibling.contact2));
   fillIfEmpty('stuContactForeign', sibling.contactForeign);
-  if(sibling.hasWa){ let wa=document.getElementById('stuHasWa'); if(wa && !wa.checked) wa.checked=true; }
+  [['wa1','stuWa1'],['wa2','stuWa2'],['waF','stuWaF']].forEach(([k,id])=>{ if(sibling[k]){ let c=document.getElementById(id); if(c) c.checked=true; } });
   fillIfEmpty('stuOccupation', sibling.occupation);
 }
 
@@ -12381,10 +12718,10 @@ function confirmSiblingMismatch(mismatches){
     let el = document.getElementById(m.field.elId);
     if(el) el.classList.add('siblingMismatchField');
   });
-  let lines = mismatches.map(m => `• ${m.field.label}: "${m.siblingName}" ka record "${m.existingVal}" bata raha hai, yahan "${m.newVal}" likha gaya hai`).join("\n");
+  let lines = mismatches.map(m => `• ${m.field.label}: the record for "${m.siblingName}" says "${m.existingVal}", but "${m.newVal}" was entered here`).join("\n");
   let firstEl = document.getElementById(mismatches[0].field.elId);
   if(firstEl) firstEl.scrollIntoView({behavior:'smooth', block:'center'});
-  return confirm(`⚠️ Sibling data mismatch!\n\nYe bachay same Father CNIC share kar rahe hain, is liye in fields ki value same honi chahiye thi:\n\n${lines}\n\nAgar ye ghalti hai to CANCEL dabayen aur neeche highlighted (orange) field correct kar lein.\nAgar jaan-bujh kar alag hai (confirm kar liya hai) to OK dabayen aur save jari rakhein.`);
+  return confirm(`⚠️ Sibling data mismatch!\n\nThese children share the same Father CNIC, so these fields should have had the same value:\n\n${lines}\n\nIf this is a mistake, press CANCEL and correct the highlighted (orange) field below.\nIf it is intentionally different (already confirmed), press OK to continue saving.`);
 }
 
 /* Same sibling-mismatch idea, but for a whole Excel import at once: groups
@@ -13242,9 +13579,9 @@ function copyDocToSiblings(type){
     let cur = students.find(x=>x.id==editId);
     if(cur && cur.docs){ let v = cur.docs[type]; img = Array.isArray(v) ? v[0] : v; }
   }
-  if(!img){ alert("Pehle is document ki picture add karein (ya student save karein), phir siblings ko bhejein."); return; }
+  if(!img){ alert("First add this document's picture (or save the student), then send to siblings."); return; }
   let fcnic = (document.getElementById("stuCNIC").value||"").replace(/\D/g,"");
-  if(!fcnic){ alert("Pehle Father CNIC bharein — siblings usi se milte hain."); return; }
+  if(!fcnic){ alert("Enter the Father CNIC first — siblings are matched by it."); return; }
   let sibs = students.filter(x => String(x.id)!==String(editId) && String(x.cnic||"").replace(/\D/g,"")===fcnic && !x.withdrawData);
   if(!sibs.length){ alert("Is Father CNIC se koi aur (active) sibling nahi mila."); return; }
   let label = AMPS_DOC_LABELS[type]||type.toUpperCase();
@@ -13262,7 +13599,7 @@ function copyDocToSiblings(type){
   ov.style.cssText = "position:fixed; inset:0; z-index:400000; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; padding:16px;";
   ov.innerHTML = `<div style="background:#fff; border-radius:12px; max-width:420px; width:100%; max-height:84vh; overflow:auto; padding:14px; color:#222;">
     <h3 style="margin:0 0 4px;">👨‍👧 ${label} → Siblings</h3>
-    <p class="msg" style="margin:0 0 8px;">Same Father CNIC wale students. Jin mein ye document pehle se hai wo ✓ (greyed) hain. Baqi (missing) ko tick kar ke copy karein.</p>
+    <p class="msg" style="margin:0 0 8px;">Students with the same Father CNIC. Those that already have this document are ✓ (greyed). Tick the rest (missing) to copy.</p>
     <div style="max-height:46vh; overflow:auto; border:1px solid #eee; border-radius:8px; padding:4px 8px;">${rowsHtml}</div>
     <div class="row" style="margin-top:10px;">
       <div class="col"><button class="green" onclick="doCopyDocToSiblings('${type}')">📄 Copy to selected</button></div>
@@ -13291,7 +13628,7 @@ function doCopyDocToSiblings(type){
   });
   if(n && typeof logUserActivity==="function") logUserActivity("Doc copied to siblings", (AMPS_DOC_LABELS[type]||type)+" × "+n);
   closeSibDocModal();
-  alert(n+" sibling(s) mein "+(AMPS_DOC_LABELS[type]||type)+" add ho gaya." + (skipped?("\n"+skipped+" abhi load ho rahe the — baad mein dobara try karein."):""));
+  alert(n+" sibling(s) got "+(AMPS_DOC_LABELS[type]||type)+" added." + (skipped?("\n"+skipped+" were still loading — please try again later."):""));
 }
 
 /* Student video is stored and shown at its original quality — unlike
@@ -14800,6 +15137,7 @@ function loadClassForStudentRecord(){
   renderStudentRecordHolidayList();
   renderStudentRecordGrid();
   renderStudentRecordEvaluations();
+  loadAbsentSmsSetting();
 }
 function saveStudentRecordMeta(){
   let sel = currentStudentRecordSelection();
@@ -14866,8 +15204,320 @@ function saveStudentRecordDay(){
   });
   rec.days[dateStr] = dayData;
   saveStudentRecordRec(rec);
-  alert("Attendance saved for " + dateStr + ".");
+  ampsToast("✅ Attendance saved — " + dateStr + "\n🌟 Thank you! Have a good day.");
+  Promise.resolve().then(()=>maybeSendAbsentSms(rec, dateStr, dayData)).catch(e=>console.error("absent-sms", e));
   renderStudentRecordGrid();
+}
+/* ===== Custom in-app toast + confirm (no browser "The page at https://… says" prefix) ===== */
+function ampsToast(msg, type){
+  let t = document.getElementById('ampsToast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'ampsToast';
+    t.style.cssText = "position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:999999;max-width:88%;padding:13px 18px;border-radius:12px;font-size:14px;font-weight:600;line-height:1.4;white-space:pre-line;box-shadow:0 8px 28px rgba(0,0,0,.28);text-align:center;display:none;";
+    document.body.appendChild(t);
+  }
+  let bg = type==='err' ? '#D14343' : (type==='info' ? '#16325C' : '#1E8E5A');
+  t.style.background = bg; t.style.color = '#fff';
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(t._hideT);
+  t._hideT = setTimeout(()=>{ t.style.display='none'; }, type==='err'?5200:4200);
+}
+function ampsConfirm(msg, okLabel, cancelLabel){
+  return new Promise(resolve=>{
+    let ov = document.getElementById('ampsConfirmOverlay');
+    if(!ov){
+      ov = document.createElement('div');
+      ov.id = 'ampsConfirmOverlay';
+      ov.style.cssText = "position:fixed;inset:0;z-index:1000000;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:22px;";
+      ov.innerHTML = "<div style=\"background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 20px 16px;box-shadow:0 14px 40px rgba(0,0,0,.3);\">"+
+        "<div id=\"ampsConfirmMsg\" style=\"font-size:15px;line-height:1.5;color:#1f2937;white-space:pre-line;margin-bottom:16px;\"></div>"+
+        "<div style=\"display:flex;gap:10px;justify-content:flex-end;\">"+
+        "<button type=\"button\" id=\"ampsCfCancel\" style=\"padding:9px 16px;border-radius:10px;border:1px solid #d1d5db;background:#f3f4f6;color:#374151;font-size:14px;font-weight:600;cursor:pointer;\"></button>"+
+        "<button type=\"button\" id=\"ampsCfOk\" style=\"padding:9px 18px;border-radius:10px;border:none;background:#1E8E5A;color:#fff;font-size:14px;font-weight:700;cursor:pointer;\"></button>"+
+        "</div></div>";
+      document.body.appendChild(ov);
+    }
+    document.getElementById('ampsConfirmMsg').textContent = msg;
+    let okB = document.getElementById('ampsCfOk'), cnB = document.getElementById('ampsCfCancel');
+    okB.textContent = okLabel || 'OK'; cnB.textContent = cancelLabel || 'Cancel';
+    ov.style.display = 'flex';
+    let done = (val)=>{ ov.style.display='none'; okB.onclick=null; cnB.onclick=null; resolve(val); };
+    okB.onclick = ()=>done(true);
+    cnB.onclick = ()=>done(false);
+  });
+}
+
+const DEFAULT_ABSENT_SMS = "Dear Parent, your child {name} (Class {class}) was absent from school on {date}. Please inform the reason. - {school}\nمحترم والدین، آپ کا بچہ {name} (کلاس {class}) آج {date} کو اسکول سے غیر حاضر رہا۔ براہِ کرم وجہ سے آگاہ کریں۔";
+function loadAbsentSmsSetting(){
+  try{
+    let en = document.getElementById("srAbsentSmsEnabled");
+    let tp = document.getElementById("srAbsentSmsTpl");
+    if(en){ en.checked = localStorage.getItem("amps_absentSmsEnabled") !== "0"; } // default ON
+    if(tp && !tp.value){ tp.value = localStorage.getItem("amps_absentSmsTpl") || DEFAULT_ABSENT_SMS; }
+  }catch(e){}
+}
+function saveAbsentSmsSetting(){
+  try{
+    let en = document.getElementById("srAbsentSmsEnabled");
+    let tp = document.getElementById("srAbsentSmsTpl");
+    if(en) localStorage.setItem("amps_absentSmsEnabled", en.checked ? "1" : "0");
+    if(tp) localStorage.setItem("amps_absentSmsTpl", tp.value || "");
+  }catch(e){}
+}
+function getAbsentSmsText(s, dateStr){
+  let tp = document.getElementById("srAbsentSmsTpl");
+  let tpl = (tp && tp.value.trim()) || localStorage.getItem("amps_absentSmsTpl") || DEFAULT_ABSENT_SMS;
+  let dateFmt = dateStr;
+  try{ dateFmt = new Date(dateStr+"T00:00:00").toLocaleDateString(undefined,{day:'numeric', month:'short', year:'numeric'}); }catch(e){}
+  let school = (typeof pfSchoolName === 'function') ? pfSchoolName() : 'AMPS';
+  return String(tpl).replace(/\{name\}/g, s.n||'').replace(/\{class\}/g, s.c||'').replace(/\{date\}/g, dateFmt).replace(/\{school\}/g, school);
+}
+/* After a day's attendance is saved, offer to SMS the parents of students
+   marked Absent that day — once per student per date (tracked on the record
+   so re-saving the same day never double-sends). Uses the existing SMS
+   Bridge; Leave is treated as excused and never messaged. */
+async function maybeSendAbsentSms(rec, dateStr, dayData){
+  // Source of truth = localStorage (default ON), so a not-yet-rendered checkbox
+  // can never silently disable the SMS.
+  let enabled = localStorage.getItem("amps_absentSmsEnabled") !== "0";
+  if(!enabled) return;
+  if(typeof sendViaSmsBridge !== 'function') return;
+  let absentIds = Object.keys(dayData || {}).filter(id => dayData[id] === "A");
+  if(!absentIds.length) return;
+  rec.absentSmsSent = rec.absentSmsSent || {};
+  let already = rec.absentSmsSent[dateStr] || [];
+  let items = [], doneIds = [], noNumber = 0;
+  absentIds.forEach(id => {
+    if(already.indexOf(id) !== -1) return;
+    let s = students.find(x => String(x.id) === String(id));
+    if(!s) return;
+    let num = (typeof studentSmsNumber === 'function' ? studentSmsNumber(s) : (s.contact || "")).trim();
+    if(!num){ noNumber++; return; }
+    items.push({ phone: num, message: getAbsentSmsText(s, dateStr) });
+    doneIds.push(id);
+  });
+  if(!items.length){
+    if(noNumber) ampsToast(noNumber + " absent student(s) found, but their contact number is not saved — SMS not sent.", 'err');
+    return;
+  }
+  let extra = noNumber ? ("\n(" + noNumber + " absent student(s) have no number — skipped.)") : "";
+  let ok = await ampsConfirm("Send SMS to " + items.length + " absent student(s)' parents?" + extra, "Yes, send", "No");
+  if(!ok) return;
+  sendViaSmsBridge(items);
+  rec.absentSmsSent[dateStr] = already.concat(doneIds);
+  saveStudentRecordRec(rec);
+}
+
+/* ---- Fee Reminder auto-SMS (mirrors the absent-SMS flow) ----
+   For every student whose fee is still unpaid after the configured day of the
+   month (default 10th), offer to SMS the parents through the SMS Bridge. The
+   Admin is ASKED every day (each time the Fee tab is opened) whether to send —
+   OK sends, Cancel skips. The only block is per-DAY: a student already messaged
+   today is not messaged again the same day (so re-opening Fee can't double-send),
+   but the next day it asks again. Same confirm() gate and bridge as absent SMS. */
+const DEFAULT_FEE_SMS = "Dear Parent, the fee of your child {name} (Class {class}) is still unpaid. Outstanding: Rs. {amount}. Please pay as soon as possible. Thank you. - {school}\nمحترم والدین، آپ کے بچے {name} (کلاس {class}) کی فیس ابھی تک جمع نہیں ہوئی۔ بقایا: {amount} روپے۔ براہِ کرم جلد از جلد جمع کروائیں۔ شکریہ۔";
+function loadFeeSmsSetting(){
+  try{
+    let en = document.getElementById("feeSmsAutoEnabled");
+    let dy = document.getElementById("feeSmsDay");
+    let tp = document.getElementById("feeSmsTpl");
+    if(en){ en.checked = localStorage.getItem("amps_feeSmsEnabled") !== "0"; } // default ON
+    if(dy && !dy.value){ dy.value = localStorage.getItem("amps_feeSmsDay") || "10"; }
+    if(tp && !tp.value){ tp.value = localStorage.getItem("amps_feeSmsTpl") || DEFAULT_FEE_SMS; }
+  }catch(e){}
+}
+function saveFeeSmsSetting(){
+  try{
+    let en = document.getElementById("feeSmsAutoEnabled");
+    let dy = document.getElementById("feeSmsDay");
+    let tp = document.getElementById("feeSmsTpl");
+    if(en) localStorage.setItem("amps_feeSmsEnabled", en.checked ? "1" : "0");
+    if(dy) localStorage.setItem("amps_feeSmsDay", String(dy.value||"10"));
+    if(tp) localStorage.setItem("amps_feeSmsTpl", tp.value || "");
+  }catch(e){}
+}
+function getFeeSmsText(s, amount){
+  let tp = document.getElementById("feeSmsTpl");
+  let tpl = (tp && tp.value.trim()) || localStorage.getItem("amps_feeSmsTpl") || DEFAULT_FEE_SMS;
+  let school = (typeof pfSchoolName === 'function') ? pfSchoolName() : 'AMPS';
+  let monthLbl = '';
+  try{ monthLbl = (typeof formatMonthLabel==='function') ? formatMonthLabel(new Date().toISOString().slice(0,7)) : ''; }catch(e){}
+  return String(tpl)
+    .replace(/\{name\}/g, s.n||'')
+    .replace(/\{class\}/g, s.c||'')
+    .replace(/\{amount\}/g, String(amount))
+    .replace(/\{month\}/g, monthLbl)
+    .replace(/\{school\}/g, school);
+}
+let _feeSmsLastCheck = 0;
+async function maybeSendFeeReminderSms(){
+  try{
+    let enabled = localStorage.getItem("amps_feeSmsEnabled") !== "0"; // localStorage = source of truth (timing-proof)
+    if(!enabled) return;
+    if(typeof sendViaSmsBridge !== 'function') return;
+    if(typeof getStudentTotalOutstanding !== 'function') return;
+    // debounce: showTab(2) can run twice (e.g. the late-data reshow) — never
+    // auto-prompt more than once every few seconds.
+    let nowT = Date.now();
+    if(nowT - _feeSmsLastCheck < 4000) return;
+    // day-of-month gate (default 10): only act once the month is past this day
+    let dyEl = document.getElementById("feeSmsDay");
+    let gateDay = parseInt((dyEl && dyEl.value) || localStorage.getItem("amps_feeSmsDay") || "10", 10) || 10;
+    if(new Date().getDate() <= gateDay) return;
+    let curDay = new Date().toISOString().slice(0,10);  // YYYY-MM-DD → ask again each new day
+    let sentMap = {};
+    try{ sentMap = JSON.parse(localStorage.getItem("amps_feeSmsSentMap") || "{}"); }catch(e){ sentMap = {}; }
+    let items = [], doneIds = [], noNumber = 0;
+    (students||[]).forEach(s => {
+      if(!s || s.withdrawData) return;               // skip withdrawn students
+      if(s.mf === 0 || s.mf === "0") return;          // free-tuition students have no fee
+      let outstanding = getStudentTotalOutstanding(s.id);
+      if(!(outstanding > 0)) return;                  // nothing pending
+      if(sentMap[String(s.id)] === curDay) return;    // already messaged today (ask again tomorrow)
+      let num = (typeof studentSmsNumber === 'function' ? studentSmsNumber(s) : (s.contact || "")).trim();
+      if(!num){ noNumber++; return; }
+      items.push({ phone: num, message: getFeeSmsText(s, outstanding) });
+      doneIds.push(String(s.id));
+    });
+    _feeSmsLastCheck = nowT;
+    if(!items.length) return;                         // quietly do nothing if none new/pending
+    let extra = noNumber ? ("\n(" + noNumber + " student(s) have no number — skipped.)") : "";
+    let okFee = await ampsConfirm(items.length + " student(s) have unpaid fees (not paid by day " + gateDay + "). Send a fee reminder to their parents via SMS Bridge?" + extra, "Yes, send", "No");
+    if(!okFee) return;
+    sendViaSmsBridge(items);
+    doneIds.forEach(id => { sentMap[id] = curDay; });
+    try{ localStorage.setItem("amps_feeSmsSentMap", JSON.stringify(sentMap)); }catch(e){}
+  }catch(e){ console.error("fee-sms", e); }
+}
+
+/* ===== Consolidated Absent & Fee Reminders center (Tab 30) =====
+   One place that lists today's Absent students and all Fee-late students.
+   From here the Admin can queue an auto-SMS (Bridge) to all/one, while the
+   Parent Portal already shows the same reminder by itself. For families with
+   WhatsApp (the 🟢 "WhatsApp available" tick), a per-row WhatsApp button opens
+   the Admin's own WhatsApp (wa.me) with the message pre-filled — tapped one by
+   one, exactly as WhatsApp allows (no bulk/auto, no API, no charge). */
+function remHasWa(s){ return !!(s && (s.wa1 || s.wa2 || s.waF || s.hasWa)); }
+function remWaNumber(s){
+  if(!s) return "";
+  if(s.wa1 && s.contact) return String(s.contact).trim();
+  if(s.wa2 && s.contact2) return String(s.contact2).trim();
+  if(s.waF && s.contactForeign) return String(s.contactForeign).trim();
+  if(s.hasWa) return String(s.contactForeign || s.contact || s.contact2 || "").trim(); // legacy single flag
+  return "";
+}
+function remOpenWa(num, text){
+  let intl = (typeof toInternationalPk==='function' ? toInternationalPk(num) : String(num)).replace(/[^\d]/g,"");
+  if(!intl){ alert("This number's format is not correct."); return; }
+  window.open("https://wa.me/"+intl+"?text="+encodeURIComponent(text), "_blank");
+}
+function getFeeLateStudents(){
+  if(typeof getStudentTotalOutstanding!=='function') return [];
+  return (students||[]).filter(s=>{
+    if(!s || s.withdrawData) return false;
+    if(s.mf===0 || s.mf==="0") return false;
+    return getStudentTotalOutstanding(s.id) > 0;
+  });
+}
+function getAbsentStudentsForDate(dateStr){
+  if(!dateStr) return [];
+  let month = dateStr.slice(0,7);
+  let out = [];
+  (students||[]).forEach(s=>{
+    if(!s || s.withdrawData) return;
+    let rec = (typeof studentRecords!=='undefined'?studentRecords:[]).find(r=>r.cls===s.c && r.month===month);
+    if(!rec || !rec.days || !rec.days[dateStr]) return;
+    if(rec.days[dateStr][s.id]==='A') out.push(s);
+  });
+  return out;
+}
+function remTextFor(s, kind){
+  if(kind==='fee') return getFeeSmsText(s, getStudentTotalOutstanding(s.id));
+  let d = document.getElementById("absentReminderDate");
+  let dateStr = (d && d.value) || new Date().toISOString().slice(0,10);
+  return getAbsentSmsText(s, dateStr);
+}
+function remRowsHtml(list, kind){
+  if(!list.length) return '<p class="msg" style="margin:6px 0;">Koi student nahi mila.</p>';
+  let rows = list.map(s=>{
+    let num = (typeof studentSmsNumber==='function'?studentSmsNumber(s):(s.contact||"")).trim();
+    let waNum = remWaNumber(s);
+    let extra = kind==='fee' ? ('Rs. '+getStudentTotalOutstanding(s.id)) : (s.c||'');
+    let smsBtn = num ? `<button class="green" style="padding:3px 7px;font-size:11px;" onclick="remSendOne('${s.id}','${kind}')">📱 SMS</button>` : `<span style="color:#aaa;font-size:11px;">no #</span>`;
+    let waBtn = (remHasWa(s) && waNum) ? `<button style="padding:3px 7px;font-size:11px;background:#25D366;color:#fff;border:none;border-radius:7px;cursor:pointer;" onclick="remSendWa('${s.id}','${kind}')">📲 WhatsApp</button>` : `<span style="color:#aaa;font-size:11px;">—</span>`;
+    return `<tr><td>${escapeHTML(s.n||'')}</td><td>${escapeHTML(s.c||'')}</td><td>${escapeHTML(String(extra))}</td><td>${smsBtn}</td><td>${waBtn}</td></tr>`;
+  }).join("");
+  return `<table><thead><tr><th>Name</th><th>Class</th><th>${kind==='fee'?'Outstanding':'Class'}</th><th>SMS</th><th>WhatsApp</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function buildFeeLateReminders(){
+  let el = document.getElementById("feeLateReminderList"); if(!el) return;
+  let list = getFeeLateStudents();
+  let waCount = list.filter(s=>remHasWa(s) && remWaNumber(s)).length;
+  el.innerHTML = `<div style="font-size:12px;color:#555;margin-bottom:4px;">${list.length} student(s) with unpaid fees &nbsp;·&nbsp; 🟢 ${waCount} have WhatsApp</div>` + remRowsHtml(list,'fee');
+}
+function buildAbsentReminders(){
+  let el = document.getElementById("absentReminderList"); if(!el) return;
+  let d = document.getElementById("absentReminderDate");
+  let dateStr = d ? d.value : "";
+  if(!dateStr){ el.innerHTML = '<p class="msg">Please choose a date first.</p>'; return; }
+  let list = getAbsentStudentsForDate(dateStr);
+  let waCount = list.filter(s=>s.hasWa && remWaNumber(s)).length;
+  el.innerHTML = `<div style="font-size:12px;color:#555;margin-bottom:4px;">${list.length} student(s) absent on ${dateStr} &nbsp;·&nbsp; 🟢 ${waCount} have WhatsApp</div>` + remRowsHtml(list,'absent');
+}
+function remMarkFeeSent(ids){
+  try{
+    let curDay = new Date().toISOString().slice(0,10);
+    let m = JSON.parse(localStorage.getItem("amps_feeSmsSentMap")||"{}");
+    ids.forEach(id=>{ m[String(id)] = curDay; });
+    localStorage.setItem("amps_feeSmsSentMap", JSON.stringify(m));
+  }catch(e){}
+}
+async function remSendOne(id, kind){
+  let s = (students||[]).find(x=>String(x.id)===String(id)); if(!s) return;
+  let num = (typeof studentSmsNumber==='function'?studentSmsNumber(s):(s.contact||"")).trim();
+  if(!num){ ampsToast((s.n||'Student')+" has no contact number.", 'err'); return; }
+  if(typeof sendViaSmsBridge!=='function'){ ampsToast("SMS Bridge is not available.", 'err'); return; }
+  let ok = await ampsConfirm("Send an SMS to "+(s.n||'this student')+"\u2019s parent?", "Yes, send", "No");
+  if(!ok) return;
+  sendViaSmsBridge([{ phone:num, message: remTextFor(s,kind) }]);
+  if(kind==='fee') remMarkFeeSent([id]);
+}
+function remSendWa(id, kind){
+  let s = (students||[]).find(x=>String(x.id)===String(id)); if(!s) return;
+  let waNum = remWaNumber(s);
+  if(!waNum){ ampsToast((s.n||'Student')+" has no WhatsApp number.", 'err'); return; }
+  remOpenWa(waNum, remTextFor(s,kind));
+}
+async function sendFeeLateSmsAll(){
+  if(typeof sendViaSmsBridge!=='function'){ ampsToast("SMS Bridge available nahi.", 'err'); return; }
+  let list = getFeeLateStudents().filter(s=> (typeof studentSmsNumber==='function'?studentSmsNumber(s):(s.contact||"")).trim());
+  if(!list.length){ ampsToast("No fee-late student has a saved number.", 'err'); return; }
+  let ok = await ampsConfirm(list.length+" fee-late student(s)\u2019 parents will get an SMS (Bridge). Send?", "Yes, send", "No");
+  if(!ok) return;
+  sendViaSmsBridge(list.map(s=>({ phone: studentSmsNumber(s), message: getFeeSmsText(s, getStudentTotalOutstanding(s.id)) })));
+  remMarkFeeSent(list.map(s=>s.id));
+}
+async function sendAbsentSmsAll(){
+  if(typeof sendViaSmsBridge!=='function'){ ampsToast("SMS Bridge available nahi.", 'err'); return; }
+  let d = document.getElementById("absentReminderDate");
+  let dateStr = d ? d.value : "";
+  if(!dateStr){ ampsToast("Please choose a date first.", 'err'); return; }
+  let list = getAbsentStudentsForDate(dateStr).filter(s=> (typeof studentSmsNumber==='function'?studentSmsNumber(s):(s.contact||"")).trim());
+  if(!list.length){ ampsToast("No absent student on this date has a saved number.", 'err'); return; }
+  let ok = await ampsConfirm(list.length+" absent student(s)\u2019 parents will get an SMS (Bridge). Send?", "Yes, send", "No");
+  if(!ok) return;
+  sendViaSmsBridge(list.map(s=>({ phone: studentSmsNumber(s), message: getAbsentSmsText(s, dateStr) })));
+}
+function initRemindersTab(){
+  try{
+    let d = document.getElementById("absentReminderDate");
+    if(d && !d.value) d.value = new Date().toISOString().slice(0,10);
+    if(typeof loadFeeSmsSetting==='function') loadFeeSmsSetting();
+    buildFeeLateReminders();
+    buildAbsentReminders();
+  }catch(e){ console.error("reminders init", e); }
 }
 function addStudentRecordHoliday(){
   let sel = currentStudentRecordSelection();
@@ -15087,7 +15737,7 @@ function highlightMissingStudentFields(){
   if(missing.length){
     let firstEl = document.getElementById(missing[0].elId);
     if(firstEl){ firstEl.scrollIntoView({behavior:'smooth', block:'center'}); firstEl.focus(); }
-    alert("Ye field(s) khali hain (laal highlight dekh lein), bhar kar dobara Save karein:\n\n" + missing.map(f=>"• "+f.label).join("\n"));
+    alert("These field(s) are empty (see the red highlight). Fill them and Save again:\n\n" + missing.map(f=>"• "+f.label).join("\n"));
   }
   return missing;
 }
@@ -15132,7 +15782,7 @@ async function addStudent(){
   if(sibMismatches.length && !confirmSiblingMismatch(sibMismatches)) return;
   clearSiblingMismatchHighlights();
 
-  { let cp = cnicLengthProblem(cnicVal); if(cp && !confirm("⚠️ Father CNIC 13 digit ka hona chahiye, lekin ye " + cp + ".\n\nCANCEL dabayen aur CNIC sahi karein.\nOK dabayen to isi tarah save hoga.")){ try{ stuCNIC.focus(); }catch(e){} return; } }
+  { let cp = cnicLengthProblem(cnicVal); if(cp && !confirm("⚠️ Father CNIC should be 13 digits, but this is " + cp + ".\n\nPress CANCEL and fix the CNIC.\nPress OK to save as is.")){ try{ stuCNIC.focus(); }catch(e){} return; } }
 
   if(admNoVal || cnicVal){
     if(fbDb && fbSignedIn){ try{ await withTimeout(fbPullAllStudents(), 3000); }catch(e){ console.warn("Pre-save Students pull timed out — checking against locally-known data only.", e); } }
@@ -15181,7 +15831,7 @@ async function addStudent(){
 
   var stu={
     id:newStuId,n:n,f:f,cnic:sanitizeInput(stuCNIC.value),
-    contact:sanitizeInput(stuContact.value), contact2:sanitizeInput(stuContact2.value), contactForeign:sanitizeInput(stuContactForeign.value), hasWa:!!(document.getElementById('stuHasWa')&&document.getElementById('stuHasWa').checked),
+    contact:sanitizeInput(stuContact.value), contact2:sanitizeInput(stuContact2.value), contactForeign:sanitizeInput(stuContactForeign.value), wa1:!!(document.getElementById('stuWa1')&&document.getElementById('stuWa1').checked), wa2:!!(document.getElementById('stuWa2')&&document.getElementById('stuWa2').checked), waF:!!(document.getElementById('stuWaF')&&document.getElementById('stuWaF').checked),
     prevSchool:sanitizeInput(stuPrevSchool.value),
     occupation:sanitizeInput(document.getElementById("stuOccupation").value), dob:stuDOB.value,gender:g,adm:adm,admNo:sanitizeInput(stuAdmNo.value),
     c:cls, prevClass:"", classAdmitted:admittedClass, caste:sanitizeInput(stuCaste.value),addr:sanitizeInput(stuAddress.value),mf:parseFloat(stuFee.value)||0,
@@ -15228,7 +15878,7 @@ async function addStudent(){
 function fillStudentForm(s){
   clearMissingStudentFieldHighlights(); clearSiblingMismatchHighlights();
   editId=s.id;stuName.value=s.n; stuFather.value=s.f; stuCNIC.value=s.cnic;
-  stuContact.value=fmtPhone(s.contact); stuContact2.value=fmtPhone(s.contact2); stuContactForeign.value=s.contactForeign||""; if(document.getElementById('stuHasWa')) document.getElementById('stuHasWa').checked=!!s.hasWa;
+  stuContact.value=fmtPhone(s.contact); stuContact2.value=fmtPhone(s.contact2); stuContactForeign.value=s.contactForeign||""; if(document.getElementById('stuWa1')) document.getElementById('stuWa1').checked=!!(s.wa1||(s.hasWa&&!s.wa2&&!s.waF&&!s.contactForeign)); if(document.getElementById('stuWa2')) document.getElementById('stuWa2').checked=!!s.wa2; if(document.getElementById('stuWaF')) document.getElementById('stuWaF').checked=!!(s.waF||(s.hasWa&&!!s.contactForeign));
   stuPrevSchool.value=s.prevSchool||"";
   stuCaste.value=s.caste; 
   document.getElementById("stuOccupation").value=s.occupation||""; stuDOB.value=s.dob; stuGender.value=s.gender||""; stuAdmDate.value=s.adm; stuAdmNo.value=s.admNo||"";
@@ -15291,7 +15941,7 @@ async function updateStudent(){
   let s=students.find(x=>x.id==editId);
   let newAdmNo = sanitizeInput(stuAdmNo.value.trim());
   let newCnic = sanitizeInput(stuCNIC.value.trim());
-  { let cp = cnicLengthProblem(newCnic); if(cp && cp !== cnicLengthProblem(s.cnic) && !confirm("⚠️ Father CNIC 13 digit ka hona chahiye, lekin ye " + cp + ".\n\nCANCEL dabayen aur CNIC sahi karein.\nOK dabayen to isi tarah save hoga.")){ try{ stuCNIC.focus(); }catch(e){} return; } }
+  { let cp = cnicLengthProblem(newCnic); if(cp && cp !== cnicLengthProblem(s.cnic) && !confirm("⚠️ Father CNIC should be 13 digits, but this is " + cp + ".\n\nPress CANCEL and fix the CNIC.\nPress OK to save as is.")){ try{ stuCNIC.focus(); }catch(e){} return; } }
   let oldAdmNo = s.admNo || "";
   let oldCnic = s.cnic || "";
   let admNoChanged = oldAdmNo !== newAdmNo;
@@ -15330,7 +15980,7 @@ async function updateStudent(){
       if(oldAdmNo) fbRestRemove("sync_data/studentAdmNoIndex/"+dbIndexKey(oldAdmNo)).catch(()=>{});
     }catch(err){
       if(err && err.code === "PERMISSION_DENIED"){
-        showDuplicateExistsModal("Student", `Admission No / CNIC "${escapeHTML(newAdmNo||newCnic)}" abhi hi kisi aur device se add ho chuka hai — dobara try karne se pehle list refresh karein.`);
+        showDuplicateExistsModal("Student", `Admission No / CNIC "${escapeHTML(newAdmNo||newCnic)}" was just added from another device — please refresh the list before trying again.`);
         return;
       }
       console.warn("Admission No claim couldn't be confirmed (connection issue) — saving locally and will retry the claim once online.", err);
@@ -15339,7 +15989,7 @@ async function updateStudent(){
   }
 
   s.n=sanitizeInput(stuName.value); s.f=sanitizeInput(stuFather.value); s.cnic=newCnic; 
-  s.contact=sanitizeInput(stuContact.value); s.contact2=sanitizeInput(stuContact2.value); s.contactForeign=sanitizeInput(stuContactForeign.value); s.hasWa=!!(document.getElementById('stuHasWa')&&document.getElementById('stuHasWa').checked);
+  s.contact=sanitizeInput(stuContact.value); s.contact2=sanitizeInput(stuContact2.value); s.contactForeign=sanitizeInput(stuContactForeign.value); s.wa1=!!(document.getElementById('stuWa1')&&document.getElementById('stuWa1').checked); s.wa2=!!(document.getElementById('stuWa2')&&document.getElementById('stuWa2').checked); s.waF=!!(document.getElementById('stuWaF')&&document.getElementById('stuWaF').checked); delete s.hasWa;
   s.prevSchool=sanitizeInput(stuPrevSchool.value);
   s.caste=sanitizeInput(stuCaste.value); 
   s.occupation=sanitizeInput(document.getElementById("stuOccupation").value); s.dob=stuDOB.value; s.gender=stuGender.value; s.adm=stuAdmDate.value; s.admNo=newAdmNo;
@@ -15376,8 +16026,7 @@ function resetForm(){
   docState={pic:"",cnic:"",cert:"",bc:"",slc:"",video:""}; resetSiblingBox(); document.getElementById("saveBtn").style.display="block"; document.getElementById("updateBtn").style.display="none";
   let awChk = document.getElementById("stuAlreadyWithdrawn");
   if(awChk){ awChk.checked = false; toggleAlreadyWithdrawnBox(); }
-  let waChk = document.getElementById("stuHasWa");
-  if(waChk){ waChk.checked = false; }   // checkbox isn't cleared by the value="" loop above
+  ["stuWa1","stuWa2","stuWaF"].forEach(id=>{ let c=document.getElementById(id); if(c) c.checked=false; });   // checkboxes aren't cleared by the value="" loop above
   let badge = document.getElementById("stuEditStatusBadge");
   if(badge){ badge.style.display = "none"; badge.innerHTML = ""; }
 }
@@ -15669,7 +16318,7 @@ function showParentDocsModal(studentId, _loaded){
     let ex = document.getElementById('parentDocsModal'); if(ex) ex.remove();
     let ov = document.createElement('div'); ov.id = 'parentDocsModal';
     ov.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:99999; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700;";
-    ov.textContent = "⏳ Documents load ho rahe hain…";
+    ov.textContent = "⏳ Loading documents…";
     document.body.appendChild(ov);
     ampsEnsureDocs(s).then(()=>showParentDocsModal(studentId, true));
     return;
@@ -15993,7 +16642,7 @@ function loadClassFeeList(){
         let totalDue = prevDue + bal + arrears;
         let status = s.mf==0? '<span class="tag free">FREE</span>' : totalDue<=0? '<span class="tag paid">PAID</span>' : '<span class="tag unpaid">UNPAID</span>';
         let nameCell = showClassCol ? `${s.n} <span style="color:#888;">(${s.c})</span>` : s.n;
-        tbody += `<tr><td>${nameCell}</td><td>${status}</td><td>${s.mf}</td><td>${prevDue}</td><td>${arrears}</td><td>${totalDue}</td><td><button class="blue smallBtn" onclick="selectStudentForFee(${s.id})">Select</button></td><td><button class="orange smallBtn" onclick="smsToStudent(${s.id})">📱 SMS</button> <button class="green smallBtn" title="${s.hasWa?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${s.id})">🟢${s.hasWa?'✔️':''} WA</button></td></tr>`;
+        tbody += `<tr><td>${nameCell}</td><td>${status}</td><td>${s.mf}</td><td>${prevDue}</td><td>${arrears}</td><td>${totalDue}</td><td><button class="blue smallBtn" onclick="selectStudentForFee(${s.id})">Select</button></td><td><button class="orange smallBtn" onclick="smsToStudent(${s.id})">📱 SMS</button> <button class="green smallBtn" title="${remHasWa(s)?'WhatsApp available':'Send on WhatsApp'}" onclick="waToStudent(${s.id})">🟢${remHasWa(s)?'✔️':''} WA</button></td></tr>`;
     });
     feeClassTable.querySelector('tbody').innerHTML = tbody || '<tr><td colspan="8">No student</td></tr>';
     let smsClassBtn = document.getElementById("feeSmsClassBtn");
@@ -16226,7 +16875,7 @@ function loadFeeRegister(){
   let cls = document.getElementById("regClassSelect").value;
   let area = document.getElementById("feeRegisterArea");
   if(!area) return;
-  if(!cls){ area.innerHTML = '<p class="msg">👆 Class aur Session select karo</p>'; return; }
+  if(!cls){ area.innerHTML = '<p class="msg">👆 Select Class and Session</p>'; return; }
   populateFeeRegisterYearOptions();
   let startYear = parseInt(document.getElementById("regSessionYear").value, 10);
   let monthKeys = sessionMonthKeys(startYear);
@@ -16947,7 +17596,7 @@ function dateToWordsEnglish(dateStr){
 }
 
 function printSLCCertificate(){
-  if(!withdrawStudentId){ alert("Pehle student select karo."); return; }
+  if(!withdrawStudentId){ alert("Please select a student first."); return; }
   let s = students.find(x => x.id === withdrawStudentId);
   if(!s){ alert("Student record nahi mila."); return; }
   let wd = s.withdrawData || {};
@@ -17129,7 +17778,7 @@ function onBirthCertStudentChange(){
 
 function printBirthCertificate(frameId, orientation){
   let id = document.getElementById("bcStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = {
     nameEn: escapeHTML(sanitizeInput(document.getElementById("bcNameEn").value || "")),
     nameUr: escapeHTML(sanitizeInput(document.getElementById("bcNameUr").value || "")),
@@ -17202,17 +17851,17 @@ function printTeacherAwardCertificate(frameId, orientation){
   if(type === "guest"){
     name = escapeHTML(sanitizeInput(document.getElementById("twGuestName").value || ""));
     desig = escapeHTML(sanitizeInput(document.getElementById("twGuestTitle").value || ""));
-    if(!name){ alert("Guest ka naam likho."); return; }
+    if(!name){ alert("Enter the guest's name."); return; }
   } else {
     let id = document.getElementById("twStaffSelect").value;
-    if(!id){ alert("Pehle Teacher/Staff select karo."); return; }
+    if(!id){ alert("Please select a Teacher/Staff first."); return; }
     let s = staffMembers.find(x => String(x.id) === String(id));
     if(!s){ alert("Staff record nahi mila."); return; }
     name = escapeHTML(s.name || "");
     desig = escapeHTML(s.desig || "");
   }
   let award = twGetAwardTitle();
-  if(!award){ alert("Award category select karo (ya Other mein khud likho)."); return; }
+  if(!award){ alert("Select an award category (or type your own in Other)."); return; }
   let session = escapeHTML(sanitizeInput(document.getElementById("twSession").value || ""));
   let body = `${clHeaderHTML()}
       <div class="bcTitle">CERTIFICATE OF APPRECIATION</div>
@@ -17438,7 +18087,7 @@ function bfGetValues(){
 
 function printBonaFideCertificate(frameId, orientation){
   let id = document.getElementById("bfStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = bfGetValues();
   let body = `${clHeaderHTML()}
       <div class="bcTitle">BONA FIDE CERTIFICATE</div>
@@ -17506,7 +18155,7 @@ function chGetValues(){
 
 function printCharacterCertificate(frameId, orientation){
   let id = document.getElementById("chStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = chGetValues();
   let remark = escapeHTML(document.getElementById("chCharRemark").value || "Excellent");
   let body = `${clHeaderHTML()}
@@ -17575,7 +18224,7 @@ function hpGetValues(){
 
 function printHopeCertificate(frameId, orientation){
   let id = document.getElementById("hpStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = hpGetValues();
   let exam = escapeHTML(sanitizeInput(document.getElementById("hpExam").value || ""));
   let roll = escapeHTML(sanitizeInput(document.getElementById("hpRoll").value || ""));
@@ -17653,7 +18302,7 @@ function fnGetValues(){
 
 function printFeeNotPaidLetter(){
   let id = document.getElementById("fnStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = fnGetValues();
   let amount = escapeHTML(sanitizeInput(document.getElementById("fnAmount").value || "0"));
   let today = fmtDMY(getToday());
@@ -17723,7 +18372,7 @@ function soGetValues(){
 
 function printStruckOffLetter(){
   let id = document.getElementById("soStudentSelect").value;
-  if(!id){ alert("Pehle Class aur Student select karo."); return; }
+  if(!id){ alert("Please select a Class and Student first."); return; }
   let v = soGetValues();
   let reason = escapeHTML(sanitizeInput(document.getElementById("soReason").value || ""));
   let byDate = document.getElementById("soDate").value ? fmtDMY(document.getElementById("soDate").value) : "";
@@ -17790,7 +18439,7 @@ function ivPageHTML(addrLine, inv){
 
 function printInvitationLetter(){
   let inv = ivFields();
-  if(!inv.title){ alert("Event Title likhna zaroori hai."); return; }
+  if(!inv.title){ alert("Event Title is required."); return; }
   let id = document.getElementById("ivStudentSelect").value;
   let addrLine = "Dear Parent/Guardian,";
   if(id){
@@ -17804,9 +18453,9 @@ function printInvitationLetter(){
 
 function printInvitationLetterForClass(){
   let inv = ivFields();
-  if(!inv.title){ alert("Event Title likhna zaroori hai."); return; }
+  if(!inv.title){ alert("Event Title is required."); return; }
   let cls = document.getElementById("ivClassSelect").value;
-  if(!cls){ alert("Pehle Class select karo."); return; }
+  if(!cls){ alert("Please select a Class first."); return; }
   let list = students.filter(s => s.c === cls && !s.withdrawData).sort((a,b)=>(a.n||"").localeCompare(b.n||""));
   if(!list.length){ alert("Is class mein koi student nahi hai."); return; }
   let pages = list.map((s,i)=>{
@@ -17861,7 +18510,7 @@ function studentToExportRow(s){
     "Contact 1": s.contact || '',
     "Contact 2": s.contact2 || '',
     "Foreign/WhatsApp": s.contactForeign || '',
-    "Has WhatsApp": s.hasWa ? "Yes" : "",
+    "WhatsApp (Contact1)": s.wa1?"Yes":"", "WhatsApp (Contact2)": s.wa2?"Yes":"", "WhatsApp (Foreign)": s.waF?"Yes":"",
     "Previous School": s.prevSchool || '',
     "Caste": s.caste || '',
     "Occupation": s.occupation || '',
@@ -17971,7 +18620,7 @@ function importExcel(){
             contact: normPkPhone(r["Contact 1"] || r["contact"] || ""),
             contact2: normPkPhone(r["Contact 2"] || ""),
             contactForeign: String(r["Foreign/WhatsApp"] || r["Foreign Contact"] || "").trim(),
-            hasWa: /^(y|yes|1|true|✓|✔)/i.test(String(r["Has WhatsApp"]||"").trim()),
+            wa1: /^(y|yes|1|true|✓|✔)/i.test(String(r["WhatsApp (Contact1)"]||"").trim()), wa2: /^(y|yes|1|true|✓|✔)/i.test(String(r["WhatsApp (Contact2)"]||"").trim()), waF: /^(y|yes|1|true|✓|✔)/i.test(String(r["WhatsApp (Foreign)"]||r["Has WhatsApp"]||"").trim()),
             prevSchool: String(r["Previous School"] || ""),
             caste: String(r["Caste"] || ""),
             occupation: String(r["Occupation"] || r["Religion"] || ""),
@@ -18030,9 +18679,9 @@ function importExcel(){
       parsedRows.forEach(r => { let pr = cnicLengthProblem(r.cnic); if(pr) badCnic.push({ n:r.n, cnic:r.cnic, pr:pr, adm:r.admNo }); });
       if(badCnic.length){
         let shown = badCnic.slice(0, 25).map(b => `• ${b.n}${b.adm ? " (Adm# " + b.adm + ")" : ""} — CNIC "${b.cnic}": ${b.pr}`).join("\n");
-        let more = badCnic.length > 25 ? `\n… aur ${badCnic.length - 25} bachay.` : "";
-        let goOn = confirm(`⚠️ ${badCnic.length} bachon ka Father CNIC 13 digit ka nahi hai:\n\n${shown}${more}\n\n` +
-          `CANCEL dabayen → import ruk jayega, Excel mein CNIC sahi kar ke dobara import karein (behtar).\nOK dabayen → jaisa hai waisa import ho jayega.`);
+        let more = badCnic.length > 25 ? `\n… and ${badCnic.length - 25} more.` : "";
+        let goOn = confirm(`⚠️ ${badCnic.length} children's Father CNIC is not 13 digits:\n\n${shown}${more}\n\n` +
+          `Press CANCEL → import stops; fix the CNIC in Excel and import again (better).\nPress OK → it will import as is.`);
         if(!goOn) return;
       }
 
@@ -18040,10 +18689,10 @@ function importExcel(){
       let badPh = [];
       parsedRows.forEach(r => { ["contact","contact2"].forEach((k, ix) => { let dd = String(r[k] || "").replace(/[^0-9]/g, ""); if(dd && dd.length !== 11){ badPh.push({ n:r.n, adm:r.admNo, which:"Contact " + (ix + 1), v:r[k], len:dd.length }); } }); });
       if(badPh.length){
-        let shownP = badPh.slice(0, 25).map(b => `• ${b.n}${b.adm ? " (Adm# " + b.adm + ")" : ""} — ${b.which} "${b.v}": ${b.len} digit hain (11 chahiye)`).join("\n");
+        let shownP = badPh.slice(0, 25).map(b => `• ${b.n}${b.adm ? " (Adm# " + b.adm + ")" : ""} — ${b.which} "${b.v}": ${b.len} digits (11 required)`).join("\n");
         let moreP = badPh.length > 25 ? `\n… aur ${badPh.length - 25} numbers.` : "";
         let goP = confirm(`⚠️ ${badPh.length} contact number 11 digit ke nahi hain:\n\n${shownP}${moreP}\n\n` +
-          `CANCEL dabayen → import ruk jayega, Excel mein number sahi kar ke dobara import karein (behtar).\nOK dabayen → jaisa hai waisa import ho jayega.`);
+          `Press CANCEL → import stops; fix the number in Excel and import again (better).\nPress OK → it will import as is.`);
         if(!goP) return;
       }
 
@@ -18055,8 +18704,8 @@ function importExcel(){
       if(sibMismatches.length){
         let lines = sibMismatches.map(m => `• CNIC ${m.cnic} — ${m.field.label}:\n   ${m.details}`).join("\n\n");
         let proceedAnyway = confirm(
-          `⚠️ Sibling ka data alag alag likha hai!\n\nSame Father CNIC wale bachon ki ye cheezein same honi chahiye. Is ko sahi karein:\n\n${lines}\n\n` +
-          `CANCEL dabayen → import ruk jayega, Excel file mein sahi kar ke dobara import karein (behtar).\nOK dabayen → jaisa hai waisa hi import ho jayega (baad mein Enrollment mein theek karein).`
+          `⚠️ Sibling data has been entered differently!\n\nChildren with the same Father CNIC should have these fields identical. Please fix:\n\n${lines}\n\n` +
+          `Press CANCEL → import stops; fix it in the Excel file and import again (better).\nPress OK → it will import as is (fix later in Enrollment).`
         );
         if(!proceedAnyway) return;
       }
@@ -19290,7 +19939,7 @@ function aRenderExpCatList(){
 }
 
 function aDeleteExpCategory(cat){
-  if(!confirm(`"${cat}" category delete karni hai? (Purani entries mein naam wesay hi rahay ga)`)) return;
+  if(!confirm(`Delete the "${cat}" category? (The name will still remain in old entries.)`)) return;
   aData.expCategories = aData.expCategories.filter(c=>c!==cat);
   aSaveAdminData();
   aRenderExpCatList();
@@ -19302,7 +19951,7 @@ function aAddExpCategory(){
   let name = sanitizeInput(input.value||"").trim();
   if(!name) return;
   aExpSeedCategories();
-  if(aData.expCategories.some(c=>c.toLowerCase()===name.toLowerCase())){ alert("Ye category pehle se maujood hai."); return; }
+  if(aData.expCategories.some(c=>c.toLowerCase()===name.toLowerCase())){ alert("This category already exists."); return; }
   aData.expCategories.push(name);
   aSaveAdminData();
   input.value = "";
@@ -19318,7 +19967,7 @@ function aAddExpEntry(){
   let category = document.getElementById("aExpCategorySelect").value;
   let desc = sanitizeInput(document.getElementById("aExpEntryDesc").value || "");
   let amount = parseFloat(document.getElementById("aExpEntryAmount").value) || 0;
-  if(!date || !category || amount <= 0){ alert("Date, Category aur Amount zaroori hai."); return; }
+  if(!date || !category || amount <= 0){ alert("Date, Category and Amount are required."); return; }
   if(aExpEditingId){
     let e = aData.expEntries.find(x => x.id === aExpEditingId);
     if(e){ e.date = date; e.category = category; e.desc = desc; e.amount = amount; }
@@ -19350,7 +19999,7 @@ function aEditExpEntry(id){
 }
 
 function aDeleteExpEntry(id){
-  if(!confirm("Ye entry delete karni hai?")) return;
+  if(!confirm("Delete this entry?")) return;
   aData.expEntries = (aData.expEntries||[]).filter(x => x.id !== id);
   aSaveAdminData();
   aLoadExp();
@@ -19368,7 +20017,7 @@ function aLoadExp(){
 
   let html = "";
   if(legacyTotal > 0){
-    html += `<p class="msg" style="margin:0 0 6px;">Is mahine ka purana (upgrade se pehle ka) total: <b>${legacyTotal} PKR</b> — neeche ki Grand Total mein shamil hai.</p>`;
+    html += `<p class="msg" style="margin:0 0 6px;">This month's old (pre-upgrade) total: <b>${legacyTotal} PKR</b> — included in the Grand Total below.</p>`;
   }
   if(!list.length && legacyTotal <= 0){
     html += `<p class="msg">Is mahine koi expense entry nahi hai.</p>`;
@@ -19740,9 +20389,9 @@ function initSecurityUI(){
 }
 function saveStaffSecurity(){
   let staffId = document.getElementById("secStaff").value;
-  if(!staffId){ alert("Pehle Staff select karein."); return; }
+  if(!staffId){ alert("Please select a Staff first."); return; }
   let amount = parseInt(document.getElementById("secAmount").value)||0;
-  if(amount <= 0){ alert("Security amount likhein."); return; }
+  if(amount <= 0){ alert("Enter the security amount."); return; }
   let plan = document.getElementById("secPlan").value || "1m";
   let startMonth = document.getElementById("secStartMonth").value || getToday().substring(0,7);
   if(!aData.staffSecurity) aData.staffSecurity = {};
@@ -19753,7 +20402,7 @@ function saveStaffSecurity(){
   document.getElementById("secStaff").value = "";
   renderSecurityList();
   aRenderStaff();
-  alert("Security set ho gayi — ab salary se deduct hogi.");
+  alert("Security has been set — it will now be deducted from the salary.");
 }
 function editStaffSecurity(staffId){
   let sec = aData.staffSecurity && aData.staffSecurity[staffId];
@@ -19765,7 +20414,7 @@ function editStaffSecurity(staffId){
   try{ document.getElementById("secStaff").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
 }
 function deleteStaffSecurity(staffId){
-  if(!confirm("Is staff ka security record poora hata dein? (Jo deduct hua wo salary records mein frozen rahega.)")) return;
+  if(!confirm("Remove this staff's security record entirely? (What was deducted will remain frozen in the salary records.)")) return;
   if(aData.staffSecurity) delete aData.staffSecurity[staffId];
   if(typeof aSaveAdminData==="function") aSaveAdminData();
   renderSecurityList();
@@ -19776,7 +20425,7 @@ function returnStaffSecurity(staffId){
   if(!sec) return;
   let st = staffMembers.find(x=>String(x.id)===String(staffId));
   let collected = securityCollectedToDate(staffId);
-  if(!confirm("Security wapas kar di gayi? " + (st?st.name:"") + "\n\nHeld amount: " + collected + " PKR\n\nYe record mein 'Returned' mark ho jayega aur aage koi deduction nahi hogi.")) return;
+  if(!confirm("Security returned? " + (st?st.name:"") + "\n\nHeld amount: " + collected + " PKR\n\nThis record will be marked 'Returned' and no further deductions will be made.")) return;
   sec.returned = true;
   sec.returnedAmount = collected;
   sec.returnedDate = getToday();
@@ -19787,7 +20436,7 @@ function returnStaffSecurity(staffId){
 function undoReturnSecurity(staffId){
   let sec = aData.staffSecurity && aData.staffSecurity[staffId];
   if(!sec) return;
-  if(!confirm("Return undo karein? Security dobara active ho jayegi.")) return;
+  if(!confirm("Undo the return? Security will become active again.")) return;
   sec.returned = false;
   sec.returnedDate = "";
   sec.returnedAmount = 0;
@@ -19840,7 +20489,7 @@ function initIncrementUI(){
 }
 function saveIncrementPct(){
   let id = document.getElementById("incStaff").value;
-  if(!id){ alert("Pehle Staff select karein."); return; }
+  if(!id){ alert("Please select a Staff first."); return; }
   let pct = parseInt(document.getElementById("incPct").value)||0;
   let st = staffMembers.find(x=>String(x.id)===String(id)); if(!st) return;
   st.incrementPct = pct; fbSyncStaff(st);
@@ -19849,20 +20498,20 @@ function saveIncrementPct(){
 }
 function applyIncrementNow(){
   let id = document.getElementById("incStaff").value;
-  if(!id){ alert("Pehle Staff select karein."); return; }
+  if(!id){ alert("Please select a Staff first."); return; }
   let pct = parseInt(document.getElementById("incPct").value)||0;
-  if(pct<=0){ alert("Increment % chunein."); return; }
+  if(pct<=0){ alert("Choose an increment %."); return; }
   let st = staffMembers.find(x=>String(x.id)===String(id)); if(!st) return;
   let oldSal = st.salary||0;
   let newSal = Math.round(oldSal * (1 + pct/100));
-  if(!confirm(st.name + "\n\nSalary: " + oldSal + " → " + newSal + "  (+" + pct + "%)\n\nAbhi apply karein?")) return;
+  if(!confirm(st.name + "\n\nSalary: " + oldSal + " → " + newSal + "  (+" + pct + "%)\n\nApply now?")) return;
   st.salary = newSal; st.incrementPct = pct;
   if(!st.incrementLog) st.incrementLog = [];
   st.incrementLog.push({ date:getToday(), pct:pct, from:oldSal, to:newSal, session:getCurrentSession() });
   fbSyncStaff(st);
   if(typeof logUserActivity==="function") logUserActivity("Increment Applied", st.name + " +" + pct + "% (" + oldSal + "→" + newSal + ")");
   renderIncrementList(); aRenderStaff();
-  alert("Ho gaya — " + st.name + " ki nayi salary " + newSal + " PKR.");
+  alert("Done — " + st.name + " new salary is " + newSal + " PKR.");
 }
 function toggleAutoIncrement(){
   aData.autoIncrement = document.getElementById("incAuto").checked;
@@ -23915,7 +24564,7 @@ function renderStaffLeaveBalance(year){
     <th>Medical Allow</th><th>Medical Used</th><th>Medical Left</th>
     <th>Short (counted)</th><th>Short pairs →</th>
   </tr></thead><tbody>${rows}</tbody></table>
-  <p class="msg" style="margin-top:6px;"><b>Rule:</b> Casual = annual allowance. 2 counted short leaves = 1 casual; casual khatam hone par 2 short = 1 medical. School chhutti se aakhri 1 ghante wali short leave <b>count nahi</b> hoti (excused). "unpaired" = aik short leave jo abhi pair nahi bani.</p>`;
+  <p class="msg" style="margin-top:6px;"><b>Rule:</b> Casual = annual allowance. 2 counted short leaves = 1 casual; once casual is used up, 2 short = 1 medical. A short leave in the last 1 hour of school dismissal is <b>not counted</b> (excused). "unpaired" = a short leave that has not yet formed a pair.</p>`;
 }
 /* A check-in counts as Late once it's more than 10 minutes after School
    Start Time. Computed and frozen onto the record at the moment of
@@ -24926,7 +25575,7 @@ function removeQuizQuestion(id){
 }
 function clearAllQuizQuestions(){
   if(!quizQuestions.length){ alert("The pool is already empty."); return; }
-  if(!confirm(`Yeh SAB ${quizQuestions.length} sawal (manually add kiye gaye + online fetch kiye gaye + AI/Excel se add kiye gaye — sab) hamesha k liye delete kar dega, har device se. Confirm karein?`)) return;
+  if(!confirm(`This will permanently delete ALL ${quizQuestions.length} questions (manually added + fetched online + added via AI/Excel — all of them), from every device. Confirm?`)) return;
   let ids = quizQuestions.map(q=>q.id);
   ids.forEach(id=>{
     db.transaction(quizQuestionsStoreName,"readwrite").objectStore(quizQuestionsStoreName).delete(id);
@@ -25569,8 +26218,8 @@ async function pdfClassDmcs(){
 </style>
 <div id="clPrintChoiceModal">
   <div class="clModalBox">
-    <h3>🖨️ Print Option Select Karein</h3>
-    <p>Simple plain print chahiye ya decorative frame/border ke sath?</p>
+    <h3>🖨️ Select Print Option</h3>
+    <p>Do you want a simple plain print, or with a decorative frame/border?</p>
     <div class="clOrientRow">
       <label><input type="radio" id="clOrientPortrait" name="clOrientation" value="portrait" checked onchange="clSetOrientation('portrait')"> 📄 Portrait</label>
       <label><input type="radio" name="clOrientation" value="landscape" onchange="clSetOrientation('landscape')"> 📱 Landscape</label>
@@ -25584,8 +26233,8 @@ async function pdfClassDmcs(){
 </div>
 <div id="clFrameGalleryModal">
   <div class="clModalBox">
-    <h3>🖼️ Frame Design Select Karein</h3>
-    <p>Jo frame pasand aaye us par click karein — certificate usi frame ke sath print hoga.</p>
+    <h3>🖼️ Select Frame Design</h3>
+    <p>Click the frame you like — the certificate will print with that frame.</p>
     <div class="clFrameGrid" id="clFrameGrid"></div>
     <button class="clModalCancel" onclick="clBackToChoice()">&larr; Back</button>
     <button class="clModalCancel" onclick="clCancelPrintFlow()">Cancel</button>
@@ -25721,6 +26370,196 @@ const AMPS_NEW = (function(){
   setTimeout(refresh, 4000); setTimeout(refresh, 15000);
   return {refresh, markSeen, parentBannerHTML};
 })();
+</script>
+
+<script>
+
+/* ===== Result Performa Format — exact AMPS Excel format (grouped subject/part headers,
+   Max per part, Total Marks + grand total, Class + Term + Session title). Landscape,
+   ~12-13 spacious rows/page. Name+Father pre-filled, left/withdrawn excluded. ===== */
+function pfEsc(s){ return (typeof escapeHTML==='function') ? escapeHTML(String(s==null?'':s)) : String(s==null?'':s).replace(/[&<>\"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[m];}); }
+function pfActiveStudentsForClass(cls){
+  return students.filter(function(s){ return !s.withdrawData && String(s.c||'').trim() === String(cls).trim(); })
+    .sort(function(a,b){
+      var an=parseInt(String(a.admNo||'').replace(/[^0-9]/g,''),10), bn=parseInt(String(b.admNo||'').replace(/[^0-9]/g,''),10);
+      if(!isNaN(an)&&!isNaN(bn)&&an!==bn) return an-bn;
+      return String(a.n||'').localeCompare(String(b.n||''));
+    });
+}
+function pfSchoolName(){
+  try{ if(typeof adminData!=='undefined' && adminData && adminData.schoolName) return adminData.schoolName; }catch(e){}
+  try{ if(typeof SCHOOL_NAME!=='undefined' && SCHOOL_NAME) return SCHOOL_NAME; }catch(e){}
+  return 'Al-Muhib Public School';
+}
+function pfDefaultYear(){
+  try{ if(typeof resultSelectedYear!=='undefined' && resultSelectedYear) return resultSelectedYear; }catch(e){}
+  var d=new Date(), y=d.getFullYear();
+  return (d.getMonth()>=2) ? (y+'-'+(y+1)) : ((y-1)+'-'+y);   // session Mar–Mar
+}
+function pfTermLabel(id){
+  try{ var t=(RESULT_TERMS||[]).find(function(x){return x.id===id;}); if(t) return t.label; }catch(e){}
+  return id||'';
+}
+function openPerformaFormat(){
+  try{ if(typeof closeDrawer==='function') closeDrawer(); }catch(e){}
+  var old=document.getElementById('pfModal'); if(old) old.remove();
+  var checks = CLASS_LIST.map(function(c){
+    var n = pfActiveStudentsForClass(c).length;
+    return '<label style="display:inline-flex;align-items:center;gap:5px;border:1px solid #cfd8e3;border-radius:7px;padding:5px 9px;margin:3px;font-size:13px;'+(n?'':'opacity:.45')+'">'
+      + '<input type="checkbox" class="pfClsChk" value="'+pfEsc(c)+'" '+(n?'':'disabled')+'> '+pfEsc(c)+' <span style="color:#888;font-size:11px">('+n+')</span></label>';
+  }).join('');
+  var terms = (typeof RESULT_TERMS!=='undefined'?RESULT_TERMS:[{id:'1st',label:'1st Term Exam'},{id:'Mid',label:'Mid Term Exam'},{id:'Final',label:'Final Term Exam'}]);
+  var termOpts = terms.map(function(t){ return '<option value="'+pfEsc(t.id)+'">'+pfEsc(t.label)+'</option>'; }).join('');
+  var modal=document.createElement('div');
+  modal.id='pfModal';
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99999;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px';
+  modal.innerHTML =
+   '<div style="background:#fff;border-radius:12px;max-width:640px;width:100%;margin:auto;padding:16px 16px 20px;box-shadow:0 10px 40px rgba(0,0,0,.3)">'
+   + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0;color:#0e2c63">🖨️ Result Performa Format</h3>'
+   + '<button onclick="document.getElementById(\'pfModal\').remove()" style="border:0;background:#eee;border-radius:8px;padding:6px 11px;font-weight:700;cursor:pointer">✕</button></div>'
+   + '<p style="font-size:12.5px;color:#555;margin:0 0 10px">Blank Result Performa (AMPS format) — Name + Father pre-filled, marks blank. Left students not included. Each class on its own page, landscape.</p>'
+   + '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px">'
+   +   '<div><div style="font-weight:700;font-size:12px;margin-bottom:2px">Term</div><select id="pfTerm" style="padding:7px;border:1px solid #cfd8e3;border-radius:7px;font-size:13px">'+termOpts+'</select></div>'
+   +   '<div><div style="font-weight:700;font-size:12px;margin-bottom:2px">Session / Year</div><input id="pfYear" value="'+pfEsc(pfDefaultYear())+'" style="width:130px;padding:7px;border:1px solid #cfd8e3;border-radius:7px;font-size:13px"></div>'
+   +   '<div><div style="font-weight:700;font-size:12px;margin-bottom:2px">Extra blank rows</div><input id="pfBlankRows" type="number" min="0" max="20" value="2" style="width:90px;padding:7px;border:1px solid #cfd8e3;border-radius:7px;font-size:13px"></div>'
+   + '</div>'
+   + '<div style="font-weight:700;font-size:13px;margin:6px 0 2px">Select class:</div>'
+   + '<div>'+checks+'</div>'
+   + '<label style="font-size:12px;display:inline-block;margin-top:4px"><input type="checkbox" id="pfAll" onchange="document.querySelectorAll(\'.pfClsChk:not([disabled])\').forEach(function(c){c.checked=document.getElementById(\'pfAll\').checked;})"> Select All</label>'
+   + '<div style="display:flex;gap:8px;margin-top:16px"><button onclick="pfPrint()" style="flex:1;border:0;background:#c0392b;color:#fff;border-radius:9px;padding:12px;font-weight:800;font-size:15px;cursor:pointer">🖨️ Print / Save PDF</button></div>'
+   + '<div style="display:flex;gap:8px;margin-top:8px"><button onclick="pfExport()" style="flex:1;border:0;background:#1b7f4b;color:#fff;border-radius:9px;padding:11px;font-weight:800;font-size:14px;cursor:pointer">📤 Export to Excel</button><button onclick="pfImport()" style="flex:1;border:0;background:#2e6fb8;color:#fff;border-radius:9px;padding:11px;font-weight:800;font-size:14px;cursor:pointer">📥 Import from Excel</button></div>'
+   + '</div>';
+  document.body.appendChild(modal);
+}
+function pfPrint(){
+  var chosen=[].slice.call(document.querySelectorAll('.pfClsChk:checked')).map(function(c){return c.value;});
+  if(!chosen.length){ alert('Please select at least one class first.'); return; }
+  var term=(document.getElementById('pfTerm')||{}).value||'';
+  var year=((document.getElementById('pfYear')||{}).value||'').trim();
+  var blankRows=Math.max(0, Math.min(20, parseInt((document.getElementById('pfBlankRows')||{}).value,10)||0));
+  var school=pfEsc(pfSchoolName()), termLabel=pfEsc(pfTermLabel(term));
+  var pages=chosen.map(function(cls,pgIdx){
+    var g=(typeof getGroupForClass==='function')?getGroupForClass(cls):null;
+    var studs=pfActiveStudentsForClass(cls);
+    var head1='<th class="sn" rowspan="2">S.#</th><th class="nm" rowspan="2">Student Name</th><th class="nm" rowspan="2">Father Name</th>';
+    var head2='';
+    var grand=0, nPartCols=0;
+    if(g){
+      g.subjects.forEach(function(sub){
+        head1+='<th colspan="'+sub.parts.length+'">'+pfEsc(sub.label)+'</th>';
+        sub.parts.forEach(function(p){ head2+='<th class="pt">'+pfEsc(p.label)+'<br><span class="mx">(Max '+p.max+')</span></th>'; grand+=p.max; nPartCols++; });
+      });
+      head1+='<th rowspan="1">Total Marks</th>';
+      head2+='<th class="tot">'+grand+'</th>';
+    } else {
+      head1+='<th rowspan="2">Marks →</th>'; nPartCols=1;
+    }
+    function row(i,name,father){
+      var cells=''; for(var k=0;k<nPartCols;k++) cells+='<td></td>';
+      var tot=g?'<td></td>':'';
+      return '<tr><td class="sn">'+i+'</td><td class="nm">'+name+'</td><td class="nm">'+father+'</td>'+cells+tot+'</tr>';
+    }
+    var body=studs.map(function(s,i){ return row(i+1,pfEsc(s.n||''),pfEsc(s.f||'')); }).join('');
+    for(var b=0;b<blankRows;b++){ body+=row(studs.length+b+1,'',''); }
+    if(!body) body='<tr><td class="sn"></td><td class="nm"></td><td class="nm"></td>'+Array(nPartCols+(g?1:0)).fill('<td></td>').join('')+'</tr>';
+    return '<div class="pfPage">'
+      + '<div class="pfHd"><div class="pfPgNo">Page '+(pgIdx+1)+'</div><div class="pfSchool">'+school+'</div>'
+      +   '<div class="pfTitle">Result Performa</div>'
+      +   '<div class="pfMeta2"><b>Class:</b> '+pfEsc(cls)+' &nbsp;&nbsp;|&nbsp;&nbsp; '+termLabel+(year?(' &nbsp;&nbsp;|&nbsp;&nbsp; <b>Session:</b> '+pfEsc(year)):'')+'</div></div>'
+      + '<table class="pfTbl"><thead><tr>'+head1+'</tr><tr>'+head2+'</tr></thead><tbody>'+body+'</tbody></table>'
+      + '<div class="pfSign"><span>Teacher: ________________</span><span>Checked by: ________________</span><span>Principal: ________________</span></div>'
+      + '</div>';
+  }).join('');
+  var css='@page{size:A4 landscape;margin:7mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;color:#111}'
+    +'.pfPage{page-break-after:always}.pfPage:last-child{page-break-after:auto}'
+    +'.pfHd{position:relative;text-align:center;border-bottom:2px solid #0e2c63;padding-bottom:4px;margin-bottom:6px}.pfPgNo{position:absolute;top:0;right:0;font-size:12.5px;font-weight:800;color:#0e2c63}'
+    +'.pfSchool{font-size:19px;font-weight:800;color:#0e2c63}.pfTitle{font-size:13px;font-weight:700;color:#222;letter-spacing:.5px}'
+    +'.pfMeta2{font-size:12.5px;margin-top:2px}'
+    +'table.pfTbl{width:100%;border-collapse:collapse;font-size:10px}'
+    +'.pfTbl th,.pfTbl td{border:1px solid #333;padding:2px 3px;text-align:center}'
+    +'.pfTbl th{background:#e8eef7;font-weight:700;white-space:normal;word-break:break-word;line-height:1.15}.pfTbl th.pt{font-size:9px;font-weight:600}'
+    +'.pfTbl .mx{font-size:8px;color:#555;font-weight:400}.pfTbl th.tot{background:#dbe6f5}'
+    +'.pfTbl td.nm,.pfTbl th.nm{text-align:left;white-space:nowrap;min-width:92px}'
+    +'.pfTbl td.sn,.pfTbl th.sn{min-width:20px}'
+    +'.pfTbl tbody tr{height:12.4mm}.pfTbl td{font-size:11px}'
+    +'.pfSign{display:flex;justify-content:space-between;margin-top:14px;font-size:12px}';
+  var endtag='<'+'/scr'+'ipt>';
+  var html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>Result Performa — '+termLabel+'</title><style>'+css+'</style></head><body>'
+    + pages + '<scr'+'ipt>window.onload=function(){setTimeout(function(){window.print();},200);}'+endtag+'</body></html>';
+  var w=window.open('','_blank');
+  if(!w){ alert('Please allow pop-ups to print.'); return; }
+  w.document.write(html); w.document.close();
+}
+
+function pfExport(){
+  if(typeof XLSX==='undefined'){ alert('Excel library failed to load — check your internet.'); return; }
+  var chosen=[].slice.call(document.querySelectorAll('.pfClsChk:checked')).map(function(c){return c.value;});
+  if(!chosen.length){ alert('Please select at least one class first.'); return; }
+  var term=(document.getElementById('pfTerm')||{}).value||'', termLabel=pfTermLabel(term);
+  var year=((document.getElementById('pfYear')||{}).value||'').trim();
+  var blankRows=Math.max(0,Math.min(20,parseInt((document.getElementById('pfBlankRows')||{}).value,10)||0));
+  var wb=XLSX.utils.book_new();
+  chosen.forEach(function(cls){
+    var g=(typeof getGroupForClass==='function')?getGroupForClass(cls):null;
+    var studs=pfActiveStudentsForClass(cls);
+    var parts=g?g.subjects.reduce(function(a,sub){return a.concat(sub.parts);},[]):[];
+    var grand=parts.reduce(function(a,p){return a+p.max;},0);
+    var ncol=3+parts.length+(g?1:0);
+    var aoa=[], merges=[];
+    var r1=new Array(ncol).fill(''); r1[0]='Result Performa — Class: '+cls+' , '+termLabel+' '+year; aoa.push(r1);
+    var r2=['S.#','Student Name','Father Name']; var col=3;
+    if(g){ g.subjects.forEach(function(sub){ r2.push(sub.label); for(var k=1;k<sub.parts.length;k++)r2.push(''); if(sub.parts.length>1)merges.push({s:{r:1,c:col},e:{r:1,c:col+sub.parts.length-1}}); col+=sub.parts.length; }); r2.push('Total Marks'); }
+    else r2.push('Marks');
+    aoa.push(r2);
+    var r3=['','','']; if(g){ parts.forEach(function(p){ r3.push(p.label+' (Max '+p.max+')'); }); r3.push(grand); } else r3.push('');
+    aoa.push(r3);
+    function drow(i,n,f){ var a=[i,n,f]; for(var k=0;k<parts.length;k++)a.push(''); if(g)a.push(''); return a; }
+    studs.forEach(function(s,i){ aoa.push(drow(i+1,s.n||'',s.f||'')); });
+    for(var b=0;b<blankRows;b++) aoa.push(drow(studs.length+b+1,'',''));
+    var ws=XLSX.utils.aoa_to_sheet(aoa);
+    merges.push({s:{r:0,c:0},e:{r:0,c:ncol-1}});
+    merges.push({s:{r:1,c:0},e:{r:2,c:0}});
+    merges.push({s:{r:1,c:1},e:{r:2,c:1}});
+    merges.push({s:{r:1,c:2},e:{r:2,c:2}});
+    ws['!merges']=merges;
+    ws['!cols']=[{wch:5},{wch:20},{wch:20}].concat(parts.map(function(){return {wch:13};})).concat(g?[{wch:11}]:[]);
+    XLSX.utils.book_append_sheet(wb, ws, String(cls).substring(0,31));
+  });
+  var fname='AMPS_Result_Performa_'+(termLabel.replace(/\s+/g,'_'))+(year?('_'+year):'')+'.xlsx';
+  XLSX.writeFile(wb, fname);
+}
+function pfImport(){
+  if(typeof XLSX==='undefined'){ alert('Excel library failed to load — check your internet.'); return; }
+  if(typeof importClassBlockFromGrid!=='function'){ alert('Import function app mein nahi mila.'); return; }
+  var term=(document.getElementById('pfTerm')||{}).value||'', year=((document.getElementById('pfYear')||{}).value||'').trim();
+  if(!confirm('Import for what?\n\nTerm: '+pfTermLabel(term)+'\nSession: '+(year||'(empty)')+'\n\nIf correct press OK, otherwise Cancel and fix the Term/Year.')) return;
+  var inp=document.createElement('input'); inp.type='file'; inp.accept='.xlsx,.xls,.csv';
+  inp.onchange=function(){
+    if(!inp.files.length) return;
+    var reader=new FileReader();
+    reader.onload=function(e){
+      try{
+        var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        var summary=[];
+        wb.SheetNames.forEach(function(sn){
+          var grid=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
+          if(!grid.length) return;
+          var norm=sn.trim().toLowerCase().replace(/\s+/g,'');
+          var cls=CLASS_LIST.find(function(cl){return cl.trim().toLowerCase()===sn.trim().toLowerCase();})||CLASS_LIST.find(function(cl){return cl.trim().toLowerCase().replace(/\s+/g,'')===norm;});
+          if(cls){ summary.push(importClassBlockFromGrid(cls, grid, 0, grid.length, term, year)); return; }
+          if(typeof findClassBlocksInGrid==='function'){ findClassBlocksInGrid(grid).forEach(function(b){ summary.push(importClassBlockFromGrid(b.cls, grid, b.startRow, b.endRow, term, year)); }); }
+        });
+        if(typeof loadResultPerforma==='function') loadResultPerforma();
+        alert('Import complete ('+pfTermLabel(term)+' '+year+'):\n\n'+(summary.join('\n')||'No class data found — each sheet name should match a class.')+'\n\nOpen each class in the Student Result tab and be sure to Save.');
+      }catch(err){ alert('Problem reading the file: '+err.message); }
+      finally{ inp.value=''; }
+    };
+    reader.readAsArrayBuffer(inp.files[0]);
+  };
+  inp.click();
+}
+
+
 </script>
 
 </body>
