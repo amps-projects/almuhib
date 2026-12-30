@@ -10265,7 +10265,7 @@ function renderParentPortal(studentIds){
     ${userTabsSection}
     ${feedbackSection}
     ${!anySection ? '<div class="card"><p class="msg">Admin has not enabled any section for Parent View yet.</p></div>' : ''}
-    <button class="red" style="width:100%; margin:6px 0 56px;" onclick="exitParentPortal()">🔒 Exit Parent View</button>
+    <div style="height:64px;"></div>
   `;
   document.body.appendChild(overlay);
   // A THIRD copy, pinned to the bottom of the screen via position:fixed —
